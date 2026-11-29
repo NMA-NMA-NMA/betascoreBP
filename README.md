@@ -18,7 +18,7 @@ The package implements the methods of
 
 ```r
 # install.packages("remotes")
-remotes::install_github("USERNAME/betascoreBP")
+remotes::install_github("NMA-NMA-NMA/betascoreBP")
 ```
 
 ## The three test-statistics
