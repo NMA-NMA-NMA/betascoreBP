@@ -31,3 +31,5 @@ Suggests:
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1
 VignetteBuilder: knitr
+URL: https://github.com/NMA-NMA-NMA/betascoreBP
+BugReports: https://github.com/NMA-NMA-NMA/betascoreBP/issues
