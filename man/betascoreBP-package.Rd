@@ -30,17 +30,17 @@ heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/USERNAME/betascoreBP}
-  \item Report bugs at \url{https://github.com/USERNAME/betascoreBP/issues}
+  \item \url{https://github.com/NMA-NMA-NMA/betascoreBP}
+  \item Report bugs at \url{https://github.com/NMA-NMA-NMA/betascoreBP/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Nirian Martin \email{nimartin@ucm.es}
+\strong{Maintainer}: Nirian Martin \email{nimartin@ucm.es} (\href{https://orcid.org/0000-0003-4766-1909}{ORCID})
 
 Authors:
 \itemize{
-  \item Nirian Martin \email{nimartin@ucm.es}
+  \item Nirian Martin \email{nimartin@ucm.es} (\href{https://orcid.org/0000-0003-4766-1909}{ORCID})
 }
 
 }
