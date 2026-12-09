@@ -24,8 +24,8 @@ The main functions are
 }
 \references{
 Martin, N. (2023). Robust Breusch-Pagan and Koenker tests for
-heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245.
-\doi{10.48550/arXiv.2301.07245}
+heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245v2.
+\url{https://arxiv.org/abs/2301.07245v2}
 }
 \seealso{
 Useful links:

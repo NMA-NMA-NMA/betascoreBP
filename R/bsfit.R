@@ -110,7 +110,8 @@ bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000) {
 #'
 #' @references
 #' Martin, N. (2023). Robust Breusch-Pagan and Koenker tests for
-#' heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245.
+#' heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245v2.
+#' \url{https://arxiv.org/abs/2301.07245v2}
 #'
 #' @examples
 #' set.seed(1)

@@ -1,3 +1,9 @@
+# betascoreBP 0.1.1
+
+* Reference completed with its arXiv version, Martin (2023), arXiv:2301.07245v2,
+  <https://arxiv.org/abs/2301.07245v2>, and title of the citation updated to
+  that of this version. No change in the functions.
+
 # betascoreBP 0.1.0
 
 * First version.

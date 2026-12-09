@@ -79,7 +79,8 @@ bs_zmatrix <- function(formula, varformula, data, white, mf) {
 #' \emph{Journal of Econometrics} 17, 107-112.
 #'
 #' Martin, N. (2023). Robust Breusch-Pagan and Koenker tests for
-#' heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245.
+#' heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245v2.
+#' \url{https://arxiv.org/abs/2301.07245v2}
 #'
 #' @examples
 #' set.seed(1)
