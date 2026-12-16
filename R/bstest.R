@@ -47,9 +47,9 @@ bs_zmatrix <- function(formula, varformula, data, white, mf) {
 #' on which one is taken, so it is advisable to look at the test-statistics as
 #' functions of \code{beta} with \code{\link{bspath}}.
 #'
-#' Values of \code{beta} between 0.1 and 0.3 are recommended in practice, 0.1
-#' when the errors may be asymmetric without outliers and 0.3 when contamination
-#' is suspected.
+#' The default value \code{beta = 0.15} has an efficiency of 95 per cent under
+#' normal errors, and \code{beta = 0.3} is recommended when contamination is
+#' suspected.
 #'
 #' @param formula A model formula, as in \code{\link[stats]{lm}}, or a fitted
 #'   object of class \code{"lm"}.
@@ -78,9 +78,10 @@ bs_zmatrix <- function(formula, varformula, data, white, mf) {
 #' Koenker, R. (1981). A note on studentizing a test for heteroscedasticity.
 #' \emph{Journal of Econometrics} 17, 107-112.
 #'
-#' Martin, N. (2023). Robust Breusch-Pagan and Koenker tests for
-#' heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245v2.
-#' \url{https://arxiv.org/abs/2301.07245v2}
+#' Martin, N. (2026). Robust tests for heteroscedasticity: from
+#' Breusch-Pagan under normality to Koenker under general errors.
+#' arXiv:2301.07245v3.
+#' \url{https://arxiv.org/abs/2301.07245v3}
 #'
 #' @examples
 #' set.seed(1)
@@ -102,7 +103,7 @@ bs_zmatrix <- function(formula, varformula, data, white, mf) {
 #'   \code{beta}, \code{\link{bsfit}} for the estimator.
 #' @export
 bstest <- function(formula, varformula = NULL, data = parent.frame(),
-                   beta = 0.3,
+                   beta = 0.15,
                    type = c("orthogonalized", "koenker", "breusch-pagan"),
                    white = FALSE, nstart = 100, ...) {
   type <- match.arg(type)

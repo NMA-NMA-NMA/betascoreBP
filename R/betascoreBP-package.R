@@ -16,9 +16,10 @@
 #' }
 #'
 #' @references
-#' Martin, N. (2023). Robust Breusch-Pagan and Koenker tests for
-#' heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245v2.
-#' \url{https://arxiv.org/abs/2301.07245v2}
+#' Martin, N. (2026). Robust tests for heteroscedasticity: from
+#' Breusch-Pagan under normality to Koenker under general errors.
+#' arXiv:2301.07245v3.
+#' \url{https://arxiv.org/abs/2301.07245v3}
 #'
 #' @importFrom graphics abline legend lines points
 #' @importFrom stats formula mad median model.frame model.matrix model.response

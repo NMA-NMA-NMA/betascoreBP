@@ -8,7 +8,7 @@
 bsfit(
   formula,
   data = parent.frame(),
-  beta = 0.3,
+  beta = 0.15,
   nstart = 100,
   tol = 1e-10,
   maxit = 5000,
@@ -72,9 +72,10 @@ bsfit(y ~ x, data = d, beta = 0.3, nstart = 20)
 
 }
 \references{
-Martin, N. (2023). Robust Breusch-Pagan and Koenker tests for
-heteroscedasticity under outliers and non-normal errors. arXiv:2301.07245v2.
-\url{https://arxiv.org/abs/2301.07245v2}
+Martin, N. (2026). Robust tests for heteroscedasticity: from
+Breusch-Pagan under normality to Koenker under general errors.
+arXiv:2301.07245v3.
+\url{https://arxiv.org/abs/2301.07245v3}
 }
 \seealso{
 \code{\link{bstest}}, \code{\link{bspath}}

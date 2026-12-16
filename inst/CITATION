@@ -1,12 +1,12 @@
 bibentry(
   bibtype = "Misc",
-  key     = "martin2023bp",
-  title   = paste("Robust Breusch-Pagan and Koenker tests for heteroscedasticity",
-                  "under outliers and non-normal errors"),
+  key     = "martin2026bp",
+  title   = paste("Robust tests for heteroscedasticity: from Breusch-Pagan",
+                  "under normality to Koenker under general errors"),
   author  = person(given = "Nirian", family = "Martin"),
-  year    = "2023",
-  note    = "arXiv:2301.07245v2",
+  year    = "2026",
+  note    = "arXiv:2301.07245v3",
   doi     = "10.48550/arXiv.2301.07245",
-  url     = "https://arxiv.org/abs/2301.07245v2",
+  url     = "https://arxiv.org/abs/2301.07245v3",
   header  = "To cite betascoreBP or the tests it implements, please use:"
 )

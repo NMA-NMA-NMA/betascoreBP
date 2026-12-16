@@ -1,3 +1,14 @@
+# betascoreBP 0.1.2
+
+* The default value of the tuning parameter in `bstest()` and `bsfit()` is now
+  `beta = 0.15`, the value with an efficiency of 95 per cent under normal errors
+  recommended in Martin (2026). It was `beta = 0.3`, which remains the value
+  recommended when contamination is suspected. Calls that set `beta`
+  explicitly give the same results as before.
+* Reference updated to the revised version of the paper, Martin (2026),
+  arXiv:2301.07245v3, <https://arxiv.org/abs/2301.07245v3>, with its new title.
+* Documentation of the recommended values of `beta` updated accordingly.
+
 # betascoreBP 0.1.1
 
 * Reference completed with its arXiv version, Martin (2023), arXiv:2301.07245v2,

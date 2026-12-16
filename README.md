@@ -6,13 +6,14 @@ estimator.
 
 A tuning parameter `beta >= 0` balances robustness and efficiency. The value
 `beta = 0` gives the classical tests, and robustness against outliers increases
-with `beta`. Values between 0.1 and 0.3 are recommended in practice.
+with `beta`. The default `beta = 0.15` has an efficiency of 95 per cent under
+normal errors, and `beta = 0.3` is recommended when contamination is suspected.
 
 The package implements the methods of
 
-> Martin, N. (2023). Robust Breusch-Pagan and Koenker tests for
-> heteroscedasticity under outliers and non-normal errors.
-> arXiv:2301.07245v2. <https://arxiv.org/abs/2301.07245v2>
+> Martin, N. (2026). Robust tests for heteroscedasticity: from
+> Breusch-Pagan under normality to Koenker under general errors.
+> arXiv:2301.07245v3. <https://arxiv.org/abs/2301.07245v3>
 
 ## Installation
 
