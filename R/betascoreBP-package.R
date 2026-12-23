@@ -18,8 +18,8 @@
 #' @references
 #' Martin, N. (2026). Robust tests for heteroscedasticity: from
 #' Breusch-Pagan under normality to Koenker under general errors.
-#' arXiv:2301.07245v3.
-#' \url{https://arxiv.org/abs/2301.07245v3}
+#' arXiv:2301.07245v4.
+#' \url{https://arxiv.org/abs/2301.07245v4}
 #'
 #' @importFrom graphics abline legend lines points
 #' @importFrom stats formula mad median model.frame model.matrix model.response

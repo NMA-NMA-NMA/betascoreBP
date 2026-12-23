@@ -1,7 +1,7 @@
 Package: betascoreBP
 Type: Package
 Title: Robust Breusch-Pagan and Koenker Tests for Heteroscedasticity
-Version: 0.1.2
+Version: 0.1.3
 Authors@R: person(given = "Nirian",
                   family = "Martin",
                   role = c("aut", "cre"),
@@ -17,7 +17,7 @@ Description: Robust versions of the Breusch-Pagan and Koenker tests for
     null hypothesis for a general error distribution. The estimating equations
     may have several solutions, so the estimator is computed from several
     starting values and the test-statistics can be traced as functions of beta.
-    The methods are described in Martin (2026, arXiv:2301.07245v3)
+    The methods are described in Martin (2026, arXiv:2301.07245v4)
     <doi:10.48550/arXiv.2301.07245>.
 License: GPL (>= 3)
 Encoding: UTF-8

@@ -1,3 +1,9 @@
+# betascoreBP 0.1.3
+
+* Reference updated to the new version of the paper, Martin (2026),
+  arXiv:2301.07245v4, <https://arxiv.org/abs/2301.07245v4>, in which the
+  material has been reorganized and the notation improved.
+
 # betascoreBP 0.1.2
 
 * The default value of the tuning parameter in `bstest()` and `bsfit()` is now

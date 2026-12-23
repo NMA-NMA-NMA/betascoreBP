@@ -13,7 +13,7 @@ The package implements the methods of
 
 > Martin, N. (2026). Robust tests for heteroscedasticity: from
 > Breusch-Pagan under normality to Koenker under general errors.
-> arXiv:2301.07245v3. <https://arxiv.org/abs/2301.07245v3>
+> arXiv:2301.07245v4. <https://arxiv.org/abs/2301.07245v4>
 
 ## Installation
 
