@@ -1,5 +1,7 @@
 # betascoreBP
 
+[![CRAN status](https://www.r-pkg.org/badges/version/betascoreBP)](https://CRAN.R-project.org/package=betascoreBP)
+
 Robust Breusch-Pagan and Koenker tests for heteroscedasticity in linear
 regression models, based on the restricted minimum density power divergence
 estimator.
@@ -17,10 +19,21 @@ The package implements the methods of
 
 ## Installation
 
+Install the released version from [CRAN](https://CRAN.R-project.org/package=betascoreBP):
+
+```r
+install.packages("betascoreBP")
+```
+
+Or install the development version from GitHub:
+
 ```r
 # install.packages("remotes")
 remotes::install_github("NMA-NMA-NMA/betascoreBP")
 ```
+
+The default value of `beta` is 0.3 in the CRAN release (version 0.1.0) and 0.15
+in the development version.
 
 ## The three test-statistics
 
