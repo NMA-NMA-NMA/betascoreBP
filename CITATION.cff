@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "To cite betascoreBP or the tests it implements, please use the preferred citation."
+type: software
+title: "betascoreBP: Robust Breusch-Pagan and Koenker Tests for Heteroscedasticity"
+authors:
+  - family-names: "Martín"
+    given-names: "Nirian"
+    orcid: "https://orcid.org/0000-0003-4766-1909"
+repository-code: "https://github.com/NMA-NMA-NMA/betascoreBP"
+url: "https://nma-nma-nma.github.io/betascoreBP/"
+license: GPL-3.0-or-later
+preferred-citation:
+  type: generic
+  title: "Robust tests for heteroscedasticity: from Breusch-Pagan under normality to Koenker under general errors"
+  authors:
+    - family-names: "Martín"
+      given-names: "Nirian"
+      orcid: "https://orcid.org/0000-0003-4766-1909"
+  year: 2026
+  doi: "10.48550/arXiv.2301.07245"
+  url: "https://arxiv.org/abs/2301.07245v4"
+  notes: "arXiv:2301.07245v4"
