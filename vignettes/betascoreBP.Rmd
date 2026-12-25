@@ -29,7 +29,7 @@ This package replaces the least squares estimator by the restricted minimum
 density power divergence estimator, which downweights the observations with
 large residuals. A tuning parameter $\beta \ge 0$ controls the downweighting.
 The value $\beta = 0$ gives back the classical tests, and robustness increases
-with $\beta$, at the price of a moderate loss of efficiency under normal errors.
+with $\beta$, with a moderate loss of efficiency under normal errors.
 
 ## Three test-statistics
 
@@ -47,10 +47,10 @@ asymmetric errors.
 ## The Housing Price Data
 
 The example is the Housing Price Data of Wooldridge, Example 8.4, with the
-price of a house explained by the number of bedrooms, the size of the lot and
+house price explained by the number of bedrooms, the size of the lot and
 the size of the house.
 
-```{r, eval = tiene.datos}
+```{r, eval = tiene.datos, fig.alt = "Least-squares residuals against fitted house prices, showing three large residuals."}
 data("hprice1", package = "wooldridge")
 fit <- lm(price ~ bdrms + lotsize + sqrft, data = hprice1)
 plot(fitted(fit), residuals(fit), pch = 16, col = "grey40",
@@ -102,7 +102,7 @@ camino <- bspath(price ~ bdrms + lotsize + sqrft, data = hprice1,
 camino
 ```
 
-```{r, eval = tiene.datos}
+```{r, eval = tiene.datos, fig.alt = "The three test-statistics across beta, with the chi-square rejection threshold."}
 plot(camino)
 ```
 
@@ -111,10 +111,11 @@ corresponding degrees of freedom, the threshold for rejection.
 
 ## Several solutions of the estimating equations
 
-For $\beta > 0$ the weights are not a monotone function of the residuals, so
-the estimating equations may have more than one solution. The estimator is the
-solution with the smallest value of the objective function, and `bsfit()`
-returns all the solutions it finds.
+For $\beta > 0$ the weights are not a monotone function of the
+residuals, so the estimating equations may have more than one solution.
+The estimator is the solution with the smallest value of the objective
+function, and with `all.roots = TRUE` the function `bsfit()` returns
+all the solutions it finds.
 
 ```{r, eval = tiene.datos}
 set.seed(2026)
@@ -124,13 +125,24 @@ ajuste
 vapply(ajuste$roots, function(s) s$objective, numeric(1))
 ```
 
-When $\beta$ varies, the minimum can pass from one solution to another, and the
-curves jump. These discontinuities are real, and `plot()` leaves them open
-instead of joining them with a segment that the statistic never takes. The
-column `branch` of the path records them.
+The standard methods give the coefficients, the fitted values, the
+residuals and a summary of the fit.
 
 ```{r, eval = tiene.datos}
-table(camino$branch)
+coef(ajuste)
+head(fitted(ajuste))
+head(residuals(ajuste))
+summary(ajuste)
+```
+
+When $\beta$ varies, the minimum can pass from one solution to another,
+and the curves jump. The column `branch` of the path records these
+passages, which are detected by a change of the coefficients between
+adjacent values of $\beta$ larger than a threshold, and `plot()` leaves
+the curves open there instead of joining them with a segment.
+
+```{r, eval = tiene.datos}
+table(camino$path$branch)
 ```
 
 When two solutions have close values of the objective function, the decision
@@ -157,11 +169,11 @@ bstest(price ~ bdrms + lotsize + sqrft, data = hprice1,
 
 ## Which value of beta
 
-Under normal errors the price of robustness is measured by the Pitman
+Under normal errors the loss of efficiency is measured by the Pitman
 asymptotic relative efficiency, the factor by which the sample size has to be
 multiplied to reach the same local power as the classical test.
 
-```{r}
+```{r, fig.alt = "The relative sample size needed for the same local power under normal errors, as beta increases."}
 b <- seq(0, 1, by = 0.005)
 plot(b, bsare(b), type = "l", lwd = 2, col = "#2C6FBB",
      xlab = expression(beta), ylab = "Asymptotic relative efficiency")

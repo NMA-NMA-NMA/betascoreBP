@@ -17,12 +17,13 @@ bstest(
 }
 \arguments{
 \item{formula}{A model formula, as in \code{\link[stats]{lm}}, or a fitted
-object of class \code{"lm"}.}
+object of class \code{"lm"}. Offset terms are not supported and are
+rejected.}
 
 \item{varformula}{A one sided formula with the variables driving the
 heteroscedasticity. The default, \code{NULL}, takes the regressors of
 \code{formula}. Observations incomplete in either formula are omitted
-from both the model fit and the test.}
+from both the model fit and the test. Offset terms are not supported.}
 
 \item{data}{A data frame, list or environment containing the variables.}
 

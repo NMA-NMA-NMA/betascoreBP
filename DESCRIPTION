@@ -1,7 +1,7 @@
 Package: betascoreBP
 Type: Package
 Title: Robust Breusch-Pagan and Koenker Tests for Heteroscedasticity
-Version: 0.1.3
+Version: 0.1.4
 Authors@R: person(given = "Nirian",
                   family = "Martin",
                   role = c("aut", "cre"),

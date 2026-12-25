@@ -2,6 +2,8 @@ bs_model_frames <- function(formula, varformula, data) {
   mf <- stats::model.frame(formula, data = data, na.action = stats::na.pass)
   mfz <- if (is.null(varformula)) NULL else
     stats::model.frame(varformula, data = data, na.action = stats::na.pass)
+  bs_check_offset(mf)
+  if (!is.null(mfz)) bs_check_offset(mfz)
   keep <- stats::complete.cases(mf)
   if (!is.null(mfz)) {
     if (nrow(mfz) != nrow(mf))
@@ -69,11 +71,12 @@ bs_zmatrix <- function(varformula, white, mf, mfz) {
 #' suspected.
 #'
 #' @param formula A model formula, as in \code{\link[stats]{lm}}, or a fitted
-#'   object of class \code{"lm"}.
+#'   object of class \code{"lm"}. Offset terms are not supported and are
+#'   rejected.
 #' @param varformula A one sided formula with the variables driving the
 #'   heteroscedasticity. The default, \code{NULL}, takes the regressors of
 #'   \code{formula}. Observations incomplete in either formula are omitted
-#'   from both the model fit and the test.
+#'   from both the model fit and the test. Offset terms are not supported.
 #' @param data A data frame, list or environment containing the variables.
 #' @param beta Scalar tuning parameter, \code{beta >= 0}.
 #' @param type The test-statistic, one of \code{"orthogonalized"},
@@ -127,6 +130,7 @@ bstest <- function(formula, varformula = NULL, data = parent.frame(),
   type <- match.arg(type)
   dname <- paste(deparse(substitute(formula)), collapse = " ")
   if (inherits(formula, "lm")) {
+    bs_check_offset(stats::model.frame(formula))
     if (missing(data)) data <- stats::model.frame(formula)
     formula <- stats::formula(formula)
   }

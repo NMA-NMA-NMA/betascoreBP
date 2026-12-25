@@ -1,8 +1,8 @@
 #' The beta-score test-statistics as functions of the tuning parameter
 #'
-#' Computes the three \eqn{\beta}-score test-statistics over a grid of values of
-#' the tuning parameter, following each branch of solutions of the estimating
-#' equations, and returns an object that can be plotted.
+#' Computes the three \eqn{\beta}-score test-statistics over a grid of
+#' values of the tuning parameter, following each branch of solutions of
+#' the estimating equations, and returns an object that can be plotted.
 #'
 #' Looking at the test-statistics along a whole interval of \code{beta} is the
 #' way the method is meant to be used in practice. A decision that holds over
@@ -15,9 +15,10 @@
 #' solutions found at the adjacent values of \code{beta}, and, at the values in
 #' \code{anchors}, from \code{nstart} exact fits to subsets of observations
 #' chosen at random. This follows each branch. At every \code{beta} the
-#' estimator is the solution with the smallest value of the objective function,
-#' and when the minimum passes from one branch to another the curves jump. These
-#' discontinuities are real and the plot leaves them open.
+#' estimator is the solution with the smallest value of the objective
+#' function, and when the minimum passes from one branch to another the
+#' curves jump. The plot leaves the curves open where the column
+#' \code{branch} changes.
 #'
 #' Because of the random starts, set the seed with \code{\link{set.seed}} if an
 #' exactly reproducible result is needed.
@@ -40,8 +41,11 @@
 #'       columns \code{beta}, the three test-statistics \code{R}, \code{Q} and
 #'       \code{Q.o}, their p-values \code{p.R}, \code{p.Q} and \code{p.Q.o},
 #'       \code{sigma2}, \code{objective}, \code{nroots}, the number of distinct
-#'       solutions found, and \code{branch}, an integer that increases by one
-#'       every time the minimum passes to another solution.}
+#'       solutions found, and \code{branch}, an integer that increases by one every time the
+#'       minimum passes to another solution, which is detected by a change of
+#'       the coefficients between adjacent values of \code{beta} larger than
+#'       \code{0.001} times the larger of one and the largest absolute
+#'       coefficient.}
 #'     \item{\code{df}}{The degrees of freedom, the number of variables driving
 #'       the heteroscedasticity.}
 #'     \item{\code{coefficients}}{A matrix with the estimated coefficients at
@@ -68,6 +72,7 @@ bspath <- function(formula, varformula = NULL, data = parent.frame(),
     stop("'beta' must be a vector of finite numbers, greater than or equal to zero")
   beta <- sort(unique(beta))
   if (inherits(formula, "lm")) {
+    bs_check_offset(stats::model.frame(formula))
     if (missing(data)) data <- stats::model.frame(formula)
     formula <- stats::formula(formula)
   }

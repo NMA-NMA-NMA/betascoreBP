@@ -83,7 +83,8 @@ bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000) {
 #' that is, ordinary least squares with the variance estimated by the mean of
 #' the squared residuals.
 #'
-#' For \code{beta > 0} the weights \eqn{\exp\{-\beta g_i/2\}} are not a monotone
+#' For \code{beta > 0} the weights
+#' \eqn{\exp\{-\beta g_i/2\}}{exp(-beta * g_i / 2)} are not a monotone
 #' function of the residuals, so the estimating equations may have more than one
 #' solution. The estimator is the solution with the smallest value of the
 #' objective function, and it is searched for from several starting values, the
@@ -92,7 +93,8 @@ bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000) {
 #' the seed with \code{\link{set.seed}} if an exactly reproducible result is
 #' needed.
 #'
-#' @param formula A model formula, as in \code{\link[stats]{lm}}.
+#' @param formula A model formula, as in \code{\link[stats]{lm}}. Offset terms
+#'   are not supported and are rejected.
 #' @param data A data frame, list or environment containing the variables of
 #'   \code{formula}.
 #' @param beta Scalar tuning parameter, \code{beta >= 0}.
@@ -100,13 +102,19 @@ bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000) {
 #'   from the least squares and the robust values.
 #' @param tol Convergence tolerance for the coefficients.
 #' @param maxit Maximum number of iterations from each starting value.
-#' @param all.roots If \code{TRUE}, every distinct solution found is returned in
+#' @param all.roots If \code{TRUE}, every distinct solution that was found is returned in
 #'   the component \code{roots}, ordered by the objective function.
 #'
 #' @return An object of class \code{"bsfit"}, a list with components
 #'   \code{coefficients}, \code{sigma2}, \code{residuals}, \code{objective},
 #'   \code{converged}, \code{nroots}, the number of distinct solutions found,
 #'   and, when \code{all.roots} is \code{TRUE}, \code{roots}.
+#'
+#' \code{coef()}, \code{fitted()} and \code{residuals()} give the
+#' coefficients, the fitted values and the residuals of the observations
+#' used in the fit, and \code{summary()} the coefficients, the quantiles of
+#' the residuals, the estimated variance and the information on the
+#' convergence.
 #'
 #' @references
 #' Martin, N. (2026). Robust tests for heteroscedasticity: from
@@ -118,7 +126,11 @@ bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000) {
 #' set.seed(1)
 #' d <- data.frame(x = 1:50, y = 1:50 + rnorm(50))
 #' d$y[10] <- d$y[10] + 30
-#' bsfit(y ~ x, data = d, beta = 0.3, nstart = 20)
+#' fit <- bsfit(y ~ x, data = d, beta = 0.3, nstart = 20)
+#' coef(fit)
+#' head(fitted(fit))
+#' head(residuals(fit))
+#' summary(fit)
 #'
 #' @seealso \code{\link{bstest}}, \code{\link{bspath}}
 #' @export
@@ -128,8 +140,14 @@ bsfit <- function(formula, data = parent.frame(), beta = 0.15, nstart = 100,
   bs_fit_frame(mf, formula, beta, nstart, tol, maxit, all.roots, match.call())
 }
 
+bs_check_offset <- function(mf) {
+  if (!is.null(stats::model.offset(mf)))
+    stop("offset terms are not supported")
+}
+
 bs_fit_frame <- function(mf, formula, beta, nstart, tol = 1e-10, maxit = 5000,
                          all.roots = FALSE, call = NULL) {
+  bs_check_offset(mf)
   if (!is.numeric(beta) || length(beta) != 1L || !is.finite(beta) || beta < 0)
     stop("'beta' must be a single finite number, greater than or equal to zero")
   y <- as.vector(stats::model.response(mf))
@@ -167,7 +185,7 @@ bs_fit_frame <- function(mf, formula, beta, nstart, tol = 1e-10, maxit = 5000,
   out
 }
 
-#' @param x An object of class \code{"bsfit"}.
+#' @param x An object of class \code{"bsfit"} or \code{"summary.bsfit"}.
 #' @param digits Number of significant digits.
 #' @param ... Further arguments, currently ignored.
 #' @rdname bsfit
@@ -182,6 +200,66 @@ print.bsfit <- function(x, digits = max(3L, getOption("digits") - 3L), ...) {
     cat("Objective function:", format(x$objective, digits = digits), "\n")
   if (x$nroots > 1L)
     cat("Distinct solutions of the estimating equations found:", x$nroots, "\n")
+  cat("\n")
+  invisible(x)
+}
+
+#' @param object An object of class \code{"bsfit"}.
+#' @rdname bsfit
+#' @export
+coef.bsfit <- function(object, ...) {
+  object$coefficients
+}
+
+#' @rdname bsfit
+#' @export
+fitted.bsfit <- function(object, ...) {
+  result <- as.vector(object$x %*% object$coefficients)
+  names(result) <- rownames(object$x)
+  result
+}
+
+#' @rdname bsfit
+#' @export
+residuals.bsfit <- function(object, ...) {
+  result <- object$residuals
+  names(result) <- rownames(object$x)
+  result
+}
+
+#' @rdname bsfit
+#' @export
+summary.bsfit <- function(object, ...) {
+  out <- list(call = object$call, beta = object$beta,
+              coefficients = stats::coef(object),
+              residuals = stats::quantile(stats::residuals(object)),
+              sigma2 = object$sigma2, objective = object$objective,
+              converged = object$converged, iter = object$iter,
+              nobs = length(object$residuals), nroots = object$nroots)
+  class(out) <- "summary.bsfit"
+  out
+}
+
+#' @rdname bsfit
+#' @export
+print.summary.bsfit <- function(x, digits = max(3L, getOption("digits") - 3L), ...) {
+  cat("\nRestricted minimum density power divergence fit, beta =",
+      format(x$beta, digits = digits), "\n")
+  if (!is.null(x$call)) {
+    cat("\nCall:\n")
+    print(x$call)
+  }
+  cat("\nResiduals:\n")
+  print(x$residuals, digits = digits)
+  cat("\nCoefficients:\n")
+  print(x$coefficients, digits = digits)
+  cat("\nsigma^2:", format(x$sigma2, digits = digits),
+      "\nObservations:", x$nobs,
+      "\nConverged:", x$converged,
+      "\nIterations:", x$iter,
+      "\nDistinct solutions found:", x$nroots, "\n")
+  if (!is.na(x$objective))
+    cat("Objective function:", format(x$objective, digits = digits), "\n")
   cat("\n")
   invisible(x)
 }

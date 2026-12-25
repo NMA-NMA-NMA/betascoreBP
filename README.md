@@ -76,10 +76,12 @@ pa
 plot(pa)
 ```
 
-For `beta > 0` the estimating equations may have more than one solution. The
-estimator is the solution with the smallest value of the objective function, the
-grid is swept in both directions to follow each branch, and the curves are left
-open where the minimum passes from one branch to another. Those gaps are real.
+For `beta > 0` the estimating equations may have more than one solution.
+The estimator is the solution with the smallest value of the objective
+function, the grid is swept in both directions to follow each branch, and
+the curves are left open where the minimum passes from one branch to
+another, which is detected by a change of the coefficients between
+adjacent values of `beta` larger than a threshold.
 
 ## White's version
 
@@ -107,6 +109,23 @@ lmtest::bptest(price ~ bdrms + lotsize + sqrft, data = hprice1, studentize = TRU
 The estimator is searched for from several starting values, some of them
 random, so set the seed with `set.seed()` when an exactly reproducible result
 is needed.
+
+## Inspecting a restricted fit
+
+`bsfit()` provides the restricted regression fit. Use the standard extractors
+to inspect its coefficients, fitted values and residuals:
+
+```r
+set.seed(2026)
+fit <- bsfit(price ~ bdrms + lotsize + sqrft, data = hprice1, beta = 0.3)
+coef(fit)
+head(fitted(fit))
+head(residuals(fit))
+summary(fit)
+```
+
+Fitted values and residuals are the ones of the observations used in
+the fit.
 
 ## License
 

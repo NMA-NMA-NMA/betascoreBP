@@ -36,12 +36,13 @@ bspath(
 }
 \arguments{
 \item{formula}{A model formula, as in \code{\link[stats]{lm}}, or a fitted
-object of class \code{"lm"}.}
+object of class \code{"lm"}. Offset terms are not supported and are
+rejected.}
 
 \item{varformula}{A one sided formula with the variables driving the
 heteroscedasticity. The default, \code{NULL}, takes the regressors of
 \code{formula}. Observations incomplete in either formula are omitted
-from both the model fit and the test.}
+from both the model fit and the test. Offset terms are not supported.}
 
 \item{data}{A data frame, list or environment containing the variables.}
 
@@ -90,8 +91,11 @@ An object of class \code{"bspath"}, a list with components
       columns \code{beta}, the three test-statistics \code{R}, \code{Q} and
       \code{Q.o}, their p-values \code{p.R}, \code{p.Q} and \code{p.Q.o},
       \code{sigma2}, \code{objective}, \code{nroots}, the number of distinct
-      solutions found, and \code{branch}, an integer that increases by one
-      every time the minimum passes to another solution.}
+      solutions found, and \code{branch}, an integer that increases by one every time the
+      minimum passes to another solution, which is detected by a change of
+      the coefficients between adjacent values of \code{beta} larger than
+      \code{0.001} times the larger of one and the largest absolute
+      coefficient.}
     \item{\code{df}}{The degrees of freedom, the number of variables driving
       the heteroscedasticity.}
     \item{\code{coefficients}}{A matrix with the estimated coefficients at
@@ -99,9 +103,9 @@ An object of class \code{"bspath"}, a list with components
   }
 }
 \description{
-Computes the three \eqn{\beta}-score test-statistics over a grid of values of
-the tuning parameter, following each branch of solutions of the estimating
-equations, and returns an object that can be plotted.
+Computes the three \eqn{\beta}-score test-statistics over a grid of
+values of the tuning parameter, following each branch of solutions of
+the estimating equations, and returns an object that can be plotted.
 }
 \details{
 Looking at the test-statistics along a whole interval of \code{beta} is the
@@ -115,9 +119,10 @@ grid is swept forward and then backward, starting at each value of
 solutions found at the adjacent values of \code{beta}, and, at the values in
 \code{anchors}, from \code{nstart} exact fits to subsets of observations
 chosen at random. This follows each branch. At every \code{beta} the
-estimator is the solution with the smallest value of the objective function,
-and when the minimum passes from one branch to another the curves jump. These
-discontinuities are real and the plot leaves them open.
+estimator is the solution with the smallest value of the objective
+function, and when the minimum passes from one branch to another the
+curves jump. The plot leaves the curves open where the column
+\code{branch} changes.
 
 Because of the random starts, set the seed with \code{\link{set.seed}} if an
 exactly reproducible result is needed.

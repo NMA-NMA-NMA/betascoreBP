@@ -3,6 +3,11 @@
 \name{bsfit}
 \alias{bsfit}
 \alias{print.bsfit}
+\alias{coef.bsfit}
+\alias{fitted.bsfit}
+\alias{residuals.bsfit}
+\alias{summary.bsfit}
+\alias{print.summary.bsfit}
 \title{Restricted minimum density power divergence estimator}
 \usage{
 bsfit(
@@ -16,9 +21,20 @@ bsfit(
 )
 
 \method{print}{bsfit}(x, digits = max(3L, getOption("digits") - 3L), ...)
+
+\method{coef}{bsfit}(object, ...)
+
+\method{fitted}{bsfit}(object, ...)
+
+\method{residuals}{bsfit}(object, ...)
+
+\method{summary}{bsfit}(object, ...)
+
+\method{print}{summary.bsfit}(x, digits = max(3L, getOption("digits") - 3L), ...)
 }
 \arguments{
-\item{formula}{A model formula, as in \code{\link[stats]{lm}}.}
+\item{formula}{A model formula, as in \code{\link[stats]{lm}}. Offset terms
+are not supported and are rejected.}
 
 \item{data}{A data frame, list or environment containing the variables of
 \code{formula}.}
@@ -32,20 +48,28 @@ from the least squares and the robust values.}
 
 \item{maxit}{Maximum number of iterations from each starting value.}
 
-\item{all.roots}{If \code{TRUE}, every distinct solution found is returned in
+\item{all.roots}{If \code{TRUE}, every distinct solution that was found is returned in
 the component \code{roots}, ordered by the objective function.}
 
-\item{x}{An object of class \code{"bsfit"}.}
+\item{x}{An object of class \code{"bsfit"} or \code{"summary.bsfit"}.}
 
 \item{digits}{Number of significant digits.}
 
 \item{...}{Further arguments, currently ignored.}
+
+\item{object}{An object of class \code{"bsfit"}.}
 }
 \value{
 An object of class \code{"bsfit"}, a list with components
   \code{coefficients}, \code{sigma2}, \code{residuals}, \code{objective},
   \code{converged}, \code{nroots}, the number of distinct solutions found,
   and, when \code{all.roots} is \code{TRUE}, \code{roots}.
+
+\code{coef()}, \code{fitted()} and \code{residuals()} give the
+coefficients, the fitted values and the residuals of the observations
+used in the fit, and \code{summary()} the coefficients, the quantiles of
+the residuals, the estimated variance and the information on the
+convergence.
 }
 \description{
 Fits the linear regression model under the null hypothesis of
@@ -55,7 +79,8 @@ that is, ordinary least squares with the variance estimated by the mean of
 the squared residuals.
 }
 \details{
-For \code{beta > 0} the weights \eqn{\exp\{-\beta g_i/2\}} are not a monotone
+For \code{beta > 0} the weights
+\eqn{\exp\{-\beta g_i/2\}}{exp(-beta * g_i / 2)} are not a monotone
 function of the residuals, so the estimating equations may have more than one
 solution. The estimator is the solution with the smallest value of the
 objective function, and it is searched for from several starting values, the
@@ -68,7 +93,11 @@ needed.
 set.seed(1)
 d <- data.frame(x = 1:50, y = 1:50 + rnorm(50))
 d$y[10] <- d$y[10] + 30
-bsfit(y ~ x, data = d, beta = 0.3, nstart = 20)
+fit <- bsfit(y ~ x, data = d, beta = 0.3, nstart = 20)
+coef(fit)
+head(fitted(fit))
+head(residuals(fit))
+summary(fit)
 
 }
 \references{

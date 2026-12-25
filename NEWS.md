@@ -1,3 +1,17 @@
+# betascoreBP 0.1.4
+
+* Observations with missing values in the variables of `formula` or of
+  `varformula` are omitted from both, so that the regression and the
+  variables driving the heteroscedasticity have the same observations.
+* When the coefficient of the orthogonalization cannot be computed,
+  `bstest()` and `bspath()` return `NA` for the orthogonalized
+  test-statistic, with a warning.
+* Formulas with offset terms give an error.
+* New methods `coef()`, `fitted()`, `residuals()` and `summary()` for
+  the objects returned by `bsfit()`.
+* In any other case the values of the estimators and of the
+  test-statistics are the same as in the previous versions.
+
 # betascoreBP 0.1.3
 
 * Reference updated to the new version of the paper, Martin (2026),
