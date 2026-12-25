@@ -80,8 +80,7 @@ For `beta > 0` the estimating equations may have more than one solution.
 The estimator is the solution with the smallest value of the objective
 function, the grid is swept in both directions to follow each branch, and
 the curves are left open where the minimum passes from one branch to
-another, which is detected by a change of the coefficients between
-adjacent values of `beta` larger than a threshold.
+another.
 
 ## White's version
 

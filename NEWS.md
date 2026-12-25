@@ -1,3 +1,11 @@
+# betascoreBP 0.1.5
+
+* In `bspath()` the passages of the minimum to another solution are identified
+  by the iterations started at the estimator of the previous value of `beta`,
+  and no longer by the size of the change of the coefficients. The curves of
+  `plot()` are left open only at those passages.
+* The values of the estimators and of the test-statistics do not change.
+
 # betascoreBP 0.1.4
 
 * Observations with missing values in the variables of `formula` or of

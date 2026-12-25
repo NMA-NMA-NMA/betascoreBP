@@ -1,0 +1,237 @@
+---
+title: "betascoreBP"
+subtitle: "Robust Breusch-Pagan and Koenker tests for heteroscedasticity"
+author: "Nirian Martín"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    html-math-method: mathml
+---
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 4.2, fig.align = "center")
+library(betascoreBP)
+```
+
+[CRAN](https://CRAN.R-project.org/package=betascoreBP) | [GitHub](https://github.com/NMA-NMA-NMA/betascoreBP) | [arXiv:2301.07245](https://arxiv.org/abs/2301.07245)
+
+This page has been built with the version `r packageVersion("betascoreBP")` of the package.
+
+## The problem
+
+The Breusch-Pagan test and its studentized version due to Koenker are among the
+most widely used diagnostics in applied econometrics. Both are built on the
+least squares residuals, and a few outlying observations can therefore lead to
+a spurious rejection of homoscedasticity, or hide the heteroscedasticity that
+is really there.
+
+This package replaces the least squares estimator by the restricted minimum
+density power divergence estimator, which downweights the observations with
+large residuals. A tuning parameter $\beta \ge 0$ controls the downweighting.
+The value $\beta = 0$ gives back the classical tests, and robustness increases
+with $\beta$, with a moderate loss of efficiency under normal errors.
+
+## Installation
+
+Install the released version from [CRAN](https://CRAN.R-project.org/package=betascoreBP):
+
+```r
+install.packages("betascoreBP")
+```
+
+Or install the development version from GitHub:
+
+```r
+# install.packages("remotes")
+remotes::install_github("NMA-NMA-NMA/betascoreBP")
+```
+
+The default value of `beta` is 0.3 in the CRAN release (version 0.1.0) and 0.15
+in the development version.
+
+## Three test-statistics
+
+| Function argument | Statistic | Asymptotic chi-square under |
+|---|---|---|
+| `"breusch-pagan"` | $R_{n,\beta}$ | normal errors |
+| `"koenker"` | $Q_n$ | symmetric errors |
+| `"orthogonalized"` | $Q_n^{\circ}$ | a general error distribution |
+
+The orthogonalized statistic is the default. It corrects the first order effect
+of the estimation of the regression coefficients, and it is the only one of the
+three whose size stays close to the nominal level under normal, contaminated and
+asymmetric errors.
+
+## The Housing Price Data
+
+The example is the Housing Price Data of Wooldridge, Example 8.4, with the
+house price explained by the number of bedrooms, the size of the lot and
+the size of the house.
+
+```{r}
+#| fig-alt: "Least-squares residuals against fitted house prices, showing three large residuals."
+data("hprice1", package = "wooldridge")
+fit <- lm(price ~ bdrms + lotsize + sqrft, data = hprice1)
+plot(fitted(fit), residuals(fit), pch = 16, col = "grey40",
+     xlab = "Fitted values", ylab = "Residuals")
+abline(h = 0, lty = 2)
+```
+
+Three observations stand out, the ones numbered 42, 73 and 76 in the data set.
+
+### The classical tests
+
+With `beta = 0` the package returns the classical statistics, which reject
+homoscedasticity very clearly.
+
+```{r}
+bstest(price ~ bdrms + lotsize + sqrft, data = hprice1, beta = 0)
+```
+
+The three statistics are available together in the component `statistics`.
+
+```{r}
+bstest(price ~ bdrms + lotsize + sqrft, data = hprice1, beta = 0)$statistics
+```
+
+### The robust tests
+
+With `beta = 0.3` the decision is the opposite, and no observation has been
+deleted.
+
+```{r}
+set.seed(2026)
+bstest(price ~ bdrms + lotsize + sqrft, data = hprice1, beta = 0.3)
+```
+
+This is the decision that the classical tests only reach once the three
+outliers are dropped, which says that their rejection was due to those three
+observations.
+
+## Looking at the whole interval of beta
+
+A single value of $\beta$ is a choice, and a decision that holds along a whole
+interval is firmer than one taken at a point. The function `bspath()` computes
+the three statistics over a grid.
+
+```{r}
+set.seed(2026)
+camino <- bspath(price ~ bdrms + lotsize + sqrft, data = hprice1,
+                 beta = seq(0, 0.75, by = 0.01))
+camino
+```
+
+```{r}
+#| fig-alt: "The three test-statistics across beta, with the chi-square rejection threshold."
+plot(camino)
+```
+
+The dashed line is the 0.95 quantile of the chi-square distribution with the
+corresponding degrees of freedom, the threshold for rejection.
+
+## Several solutions of the estimating equations
+
+For $\beta > 0$ the weights are not a monotone function of the
+residuals, so the estimating equations may have more than one solution.
+The estimator is the solution with the smallest value of the objective
+function, and with `all.roots = TRUE` the function `bsfit()` returns
+all the solutions it finds.
+
+```{r}
+set.seed(2026)
+ajuste <- bsfit(price ~ bdrms + lotsize + sqrft, data = hprice1,
+                beta = 0.3, all.roots = TRUE)
+ajuste
+vapply(ajuste$roots, function(s) s$objective, numeric(1))
+```
+
+The standard methods give the coefficients, the fitted values, the
+residuals and a summary of the fit.
+
+```{r}
+coef(ajuste)
+head(fitted(ajuste))
+head(residuals(ajuste))
+summary(ajuste)
+```
+
+When $\beta$ varies, the minimum can pass from one solution to another,
+and the curves jump. The column `branch` of the path records these
+passages, and `plot()` leaves the curves open there instead of joining
+them with a segment.
+
+```{r}
+table(camino$path$branch)
+```
+
+When two solutions have close values of the objective function, the decision
+can depend on which one is taken, and it is worth reporting the statistics at
+both.
+
+## White's version
+
+The variables driving the heteroscedasticity need not be the regressors. They
+can be given with a one sided formula,
+
+```{r}
+bstest(price ~ bdrms + lotsize + sqrft, ~ lotsize + sqrft,
+       data = hprice1, beta = 0.3)
+```
+
+or built as the regressors, their squares and their cross-products, which gives
+White's version of the test.
+
+```{r}
+bstest(price ~ bdrms + lotsize + sqrft, data = hprice1,
+       beta = 0.3, white = TRUE)
+```
+
+## Which value of beta
+
+Under normal errors the loss of efficiency is measured by the Pitman
+asymptotic relative efficiency, the factor by which the sample size has to be
+multiplied to reach the same local power as the classical test.
+
+```{r}
+#| fig-alt: "The relative sample size needed for the same local power under normal errors, as beta increases."
+b <- seq(0, 1, by = 0.005)
+plot(b, bsare(b), type = "l", lwd = 2, col = "#2C6FBB",
+     xlab = expression(beta), ylab = "Asymptotic relative efficiency")
+points(0.2, bsare(0.2), pch = 16, col = "#2C6FBB")
+```
+
+At $\beta = 0.2$ the efficiency is about `r round(bsare(0.2), 2)`, that is, nine
+per cent more observations. Under contaminated normal errors the ordering is
+reversed, and a moderate $\beta$ can need between about two and four and a half
+times fewer observations than the classical test.
+
+The default value $\beta = 0.15$ has an efficiency of 95 per cent under normal
+errors, and $\beta = 0.3$ is recommended when contamination is suspected. In any
+case, it is advisable to look at the statistics as functions of $\beta$.
+
+## Reproducibility
+
+The estimator is searched for from several starting values, some of them
+random, so use `set.seed()` when an exactly reproducible result is needed.
+
+## Functions
+
+| Function | Description |
+|---|---|
+| `bstest()` | Robust Breusch-Pagan and Koenker tests for heteroscedasticity |
+| `bspath()` | The beta-score test-statistics as functions of the tuning parameter |
+| `bsfit()` | Restricted minimum density power divergence estimator |
+| `bsare()` | Pitman asymptotic relative efficiency under normal errors |
+| `whiteterms()` | White's variables for the scedastic function |
+
+The help page of each function is obtained with `?bstest`, `?bspath`, `?bsfit`, `?bsare` and `?whiteterms`.
+
+## Reference
+
+Martin, N. (2026). Robust tests for heteroscedasticity: from
+Breusch-Pagan under normality to Koenker under general errors.
+arXiv:2301.07245v4.
+<https://arxiv.org/abs/2301.07245v4>

@@ -92,10 +92,9 @@ An object of class \code{"bspath"}, a list with components
       \code{Q.o}, their p-values \code{p.R}, \code{p.Q} and \code{p.Q.o},
       \code{sigma2}, \code{objective}, \code{nroots}, the number of distinct
       solutions found, and \code{branch}, an integer that increases by one every time the
-      minimum passes to another solution, which is detected by a change of
-      the coefficients between adjacent values of \code{beta} larger than
-      \code{0.001} times the larger of one and the largest absolute
-      coefficient.}
+      minimum passes to another solution, that is, when the estimator is
+      not the solution reached by the iterations started at the estimator
+      of the previous value of \code{beta}.}
     \item{\code{df}}{The degrees of freedom, the number of variables driving
       the heteroscedasticity.}
     \item{\code{coefficients}}{A matrix with the estimated coefficients at

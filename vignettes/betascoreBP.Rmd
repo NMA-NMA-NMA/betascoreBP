@@ -137,9 +137,8 @@ summary(ajuste)
 
 When $\beta$ varies, the minimum can pass from one solution to another,
 and the curves jump. The column `branch` of the path records these
-passages, which are detected by a change of the coefficients between
-adjacent values of $\beta$ larger than a threshold, and `plot()` leaves
-the curves open there instead of joining them with a segment.
+passages, and `plot()` leaves the curves open there instead of joining
+them with a segment.
 
 ```{r, eval = tiene.datos}
 table(camino$path$branch)

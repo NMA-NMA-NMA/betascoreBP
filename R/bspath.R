@@ -42,10 +42,9 @@
 #'       \code{Q.o}, their p-values \code{p.R}, \code{p.Q} and \code{p.Q.o},
 #'       \code{sigma2}, \code{objective}, \code{nroots}, the number of distinct
 #'       solutions found, and \code{branch}, an integer that increases by one every time the
-#'       minimum passes to another solution, which is detected by a change of
-#'       the coefficients between adjacent values of \code{beta} larger than
-#'       \code{0.001} times the larger of one and the largest absolute
-#'       coefficient.}
+#'       minimum passes to another solution, that is, when the estimator is
+#'       not the solution reached by the iterations started at the estimator
+#'       of the previous value of \code{beta}.}
 #'     \item{\code{df}}{The degrees of freedom, the number of variables driving
 #'       the heteroscedasticity.}
 #'     \item{\code{coefficients}}{A matrix with the estimated coefficients at
@@ -116,7 +115,7 @@ bspath <- function(formula, varformula = NULL, data = parent.frame(),
                     nroots = NA_integer_, branch = NA_integer_)
   cf <- matrix(NA_real_, nrow = nb, ncol = ncol(X),
                dimnames = list(NULL, colnames(X)))
-  prev.coef <- NULL
+  prev <- NULL
   branch <- 1L
   for (j in seq_len(nb)) {
     if (beta[j] == 0) {
@@ -130,11 +129,15 @@ bspath <- function(formula, varformula = NULL, data = parent.frame(),
       best <- sols[[k]]
       nr <- length(sols)
     }
-    if (!is.null(prev.coef)) {
-      d <- max(abs(best$coefficients - prev.coef))
-      if (d > 1e-3 * max(1, max(abs(prev.coef)))) branch <- branch + 1L
+    if (!is.null(prev)) {
+      # the estimator stays on the branch of the previous value of beta when it
+      # is the solution reached by the iterations started at the previous estimator
+      cont <- bs_iterate(X, y, beta[j], prev$coefficients, prev$sigma2,
+                         tol = tol, maxit = maxit)
+      same <- !is.null(cont) && isTRUE(cont$converged) && !bs_isnew(best, list(cont))
+      if (!same) branch <- branch + 1L
     }
-    prev.coef <- best$coefficients
+    prev <- best
     st <- bs_statistics(best$residuals, best$sigma2, Z, beta[j])
     res$R[j] <- st[["R"]]; res$Q[j] <- st[["Q"]]; res$Q.o[j] <- st[["Q.o"]]
     res$sigma2[j] <- best$sigma2
