@@ -1,9 +1,22 @@
+bs_model_frames <- function(formula, varformula, data) {
+  mf <- stats::model.frame(formula, data = data, na.action = stats::na.pass)
+  mfz <- if (is.null(varformula)) NULL else
+    stats::model.frame(varformula, data = data, na.action = stats::na.pass)
+  keep <- stats::complete.cases(mf)
+  if (!is.null(mfz)) {
+    if (nrow(mfz) != nrow(mf))
+      stop("the model and variance formulas must have the same number of observations")
+    keep <- keep & stats::complete.cases(mfz)
+    mfz <- mfz[keep, , drop = FALSE]
+  }
+  list(model = mf[keep, , drop = FALSE], variance = mfz)
+}
+
 # Internal: build the matrix of variables driving the heteroscedasticity -------
-bs_zmatrix <- function(formula, varformula, data, white, mf) {
+bs_zmatrix <- function(varformula, white, mf, mfz) {
   if (is.null(varformula)) {
     Z <- stats::model.matrix(stats::terms(mf), mf)
   } else {
-    mfz <- stats::model.frame(varformula, data = data, na.action = stats::na.omit)
     Z <- stats::model.matrix(stats::terms(mfz), mfz)
   }
   int <- which(colnames(Z) == "(Intercept)")
@@ -40,6 +53,10 @@ bs_zmatrix <- function(formula, varformula, data, white, mf) {
 #'     general error distribution, and it is the default.}
 #' }
 #'
+#' If the denominator of the orthogonalization coefficient is too close to
+#' zero, a warning is issued and the orthogonalized statistic is \code{NA}.
+#' The other two statistics remain available.
+#'
 #' For \code{beta > 0} the estimating equations may have several solutions, and
 #' the estimator is the one with the smallest value of the objective function,
 #' searched for from several starting values. See \code{\link{bsfit}}. When two
@@ -55,7 +72,8 @@ bs_zmatrix <- function(formula, varformula, data, white, mf) {
 #'   object of class \code{"lm"}.
 #' @param varformula A one sided formula with the variables driving the
 #'   heteroscedasticity. The default, \code{NULL}, takes the regressors of
-#'   \code{formula}.
+#'   \code{formula}. Observations incomplete in either formula are omitted
+#'   from both the model fit and the test.
 #' @param data A data frame, list or environment containing the variables.
 #' @param beta Scalar tuning parameter, \code{beta >= 0}.
 #' @param type The test-statistic, one of \code{"orthogonalized"},
@@ -112,12 +130,13 @@ bstest <- function(formula, varformula = NULL, data = parent.frame(),
     if (missing(data)) data <- stats::model.frame(formula)
     formula <- stats::formula(formula)
   }
-  mf <- stats::model.frame(formula, data = data, na.action = stats::na.omit)
-  Z <- bs_zmatrix(formula, varformula, data, white, mf)
+  frames <- bs_model_frames(formula, varformula, data)
+  mf <- frames$model
+  Z <- bs_zmatrix(varformula, white, mf, frames$variance)
 
-  fit <- bsfit(formula, data = data, beta = beta, nstart = nstart, ...)
-  if (nrow(Z) != length(fit$residuals))
-    stop("the variables driving the heteroscedasticity and the model do not have the same number of complete observations")
+  fit <- bs_fit_frame(mf, formula, beta, nstart, ...,
+                      call = substitute(bsfit(formula = formula, data = data, beta = beta,
+                                              nstart = nstart, ...)))
 
   st <- bs_statistics(fit$residuals, fit$sigma2, Z, beta)
   df <- ncol(Z)

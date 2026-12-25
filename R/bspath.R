@@ -21,6 +21,9 @@
 #'
 #' Because of the random starts, set the seed with \code{\link{set.seed}} if an
 #' exactly reproducible result is needed.
+#' If the denominator of the orthogonalization coefficient is too close to
+#' zero at a grid point, a warning is issued and its orthogonalized statistic
+#' is \code{NA}; the other statistics remain available.
 #'
 #' @inheritParams bstest
 #' @param beta Numeric vector, the grid of tuning parameters.
@@ -68,10 +71,11 @@ bspath <- function(formula, varformula = NULL, data = parent.frame(),
     if (missing(data)) data <- stats::model.frame(formula)
     formula <- stats::formula(formula)
   }
-  mf <- stats::model.frame(formula, data = data, na.action = stats::na.omit)
+  frames <- bs_model_frames(formula, varformula, data)
+  mf <- frames$model
   y <- as.vector(stats::model.response(mf))
   X <- stats::model.matrix(stats::terms(mf), mf)
-  Z <- bs_zmatrix(formula, varformula, data, white, mf)
+  Z <- bs_zmatrix(varformula, white, mf, frames$variance)
   if (nrow(X) <= ncol(X)) stop("not enough observations to fit the model")
 
   nb <- length(beta)

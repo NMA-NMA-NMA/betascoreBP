@@ -53,9 +53,13 @@ bs_statistics <- function(res, s2, Z, beta) {
   v <- eg2 * (u^2 - 1) + beta / (beta + 1)^1.5
   w <- eg2 * u
   den <- sum(eg2 * (1 - beta * u^2))
-  kappa <- if (abs(den) < .Machine$double.eps^0.5) 0 else
-    sum(eg2 * u * (2 + beta - beta * u^2)) / den
-  v.o <- v - kappa * w
+  if (abs(den) < .Machine$double.eps^0.5) {
+    warning("the orthogonalization denominator is too close to zero; ",
+            "the orthogonalized statistic is unavailable")
+    kappa <- NA_real_
+  } else {
+    kappa <- sum(eg2 * u * (2 + beta - beta * u^2)) / den
+  }
 
   Zc <- scale(Z, center = TRUE, scale = FALSE)
   s <- apply(Zc, 2, function(z) sqrt(sum(z^2)))
@@ -75,7 +79,10 @@ bs_statistics <- function(res, s2, Z, beta) {
 
   c(R   = ess(v) / cte_R(beta),
     Q   = n * ess(v) / tss(v),
-    Q.o = n * ess(v.o) / tss(v.o),
+    Q.o = if (is.na(kappa)) NA_real_ else {
+      v.o <- v - kappa * w
+      n * ess(v.o) / tss(v.o)
+    },
     kappa = kappa)
 }
 

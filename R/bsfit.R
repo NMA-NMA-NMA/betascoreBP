@@ -124,9 +124,14 @@ bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000) {
 #' @export
 bsfit <- function(formula, data = parent.frame(), beta = 0.15, nstart = 100,
                   tol = 1e-10, maxit = 5000, all.roots = FALSE) {
+  mf <- stats::model.frame(formula, data = data, na.action = stats::na.omit)
+  bs_fit_frame(mf, formula, beta, nstart, tol, maxit, all.roots, match.call())
+}
+
+bs_fit_frame <- function(mf, formula, beta, nstart, tol = 1e-10, maxit = 5000,
+                         all.roots = FALSE, call = NULL) {
   if (!is.numeric(beta) || length(beta) != 1L || !is.finite(beta) || beta < 0)
     stop("'beta' must be a single finite number, greater than or equal to zero")
-  mf <- stats::model.frame(formula, data = data, na.action = stats::na.omit)
   y <- as.vector(stats::model.response(mf))
   X <- stats::model.matrix(stats::terms(mf), mf)
   if (!is.numeric(y)) stop("the response must be numeric")
@@ -155,7 +160,7 @@ bsfit <- function(formula, data = parent.frame(), beta = 0.15, nstart = 100,
   }
   out$beta <- beta
   out$formula <- formula
-  out$call <- match.call()
+  out$call <- call
   out$x <- X
   out$y <- y
   class(out) <- "bsfit"

@@ -40,7 +40,8 @@ object of class \code{"lm"}.}
 
 \item{varformula}{A one sided formula with the variables driving the
 heteroscedasticity. The default, \code{NULL}, takes the regressors of
-\code{formula}.}
+\code{formula}. Observations incomplete in either formula are omitted
+from both the model fit and the test.}
 
 \item{data}{A data frame, list or environment containing the variables.}
 
@@ -120,6 +121,9 @@ discontinuities are real and the plot leaves them open.
 
 Because of the random starts, set the seed with \code{\link{set.seed}} if an
 exactly reproducible result is needed.
+If the denominator of the orthogonalization coefficient is too close to
+zero at a grid point, a warning is issued and its orthogonalized statistic
+is \code{NA}; the other statistics remain available.
 }
 \examples{
 set.seed(1)

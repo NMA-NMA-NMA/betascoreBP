@@ -21,7 +21,8 @@ object of class \code{"lm"}.}
 
 \item{varformula}{A one sided formula with the variables driving the
 heteroscedasticity. The default, \code{NULL}, takes the regressors of
-\code{formula}.}
+\code{formula}. Observations incomplete in either formula are omitted
+from both the model fit and the test.}
 
 \item{data}{A data frame, list or environment containing the variables.}
 
@@ -69,6 +70,10 @@ Three test-statistics are available.
     asymptotic distribution under the null hypothesis is chi-square for a
     general error distribution, and it is the default.}
 }
+
+If the denominator of the orthogonalization coefficient is too close to
+zero, a warning is issued and the orthogonalized statistic is \code{NA}.
+The other two statistics remain available.
 
 For \code{beta > 0} the estimating equations may have several solutions, and
 the estimator is the one with the smallest value of the objective function,
