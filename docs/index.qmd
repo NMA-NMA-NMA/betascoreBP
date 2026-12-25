@@ -1,7 +1,9 @@
 ---
 title: "betascoreBP"
 subtitle: "Robust Breusch-Pagan and Koenker tests for heteroscedasticity"
-author: "Nirian Martín"
+author:
+  - name: "Nirian Martín"
+    orcid: 0000-0003-4766-1909
 format:
   html:
     toc: true
