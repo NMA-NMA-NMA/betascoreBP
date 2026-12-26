@@ -1,6 +1,8 @@
 # betascoreBP
 
 [![CRAN status](https://www.r-pkg.org/badges/version/betascoreBP)](https://CRAN.R-project.org/package=betascoreBP)
+[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/betascoreBP)](https://CRAN.R-project.org/package=betascoreBP)
+[![R-CMD-check](https://github.com/NMA-NMA-NMA/betascoreBP/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/NMA-NMA-NMA/betascoreBP/actions/workflows/R-CMD-check.yaml)
 
 Robust Breusch-Pagan and Koenker tests for heteroscedasticity in linear
 regression models, based on the restricted minimum density power divergence
