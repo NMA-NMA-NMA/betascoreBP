@@ -188,14 +188,108 @@ The default value $\beta = 0.15$ has an efficiency of 95 per cent under normal
 errors, and $\beta = 0.3$ is recommended when contamination is suspected. In any
 case, it is advisable to look at the statistics as functions of $\beta$.
 
+## Homogeneity of the variances of several groups
+
+`bsvartest()` compares the variances of several groups. The test-statistics
+are sums of squares between groups of a function of the standardized
+residuals which is bounded for $\beta > 0$, so that a few outliers do not
+change the decision. With $\beta = 0$ they are the score version of the test of
+Bartlett and the test of Levene with squared deviations.
+
+| Statistic | Function argument | Valid under |
+|---|---|---|
+| Score statistic of the normal model | `statistic = "R"` | normal errors |
+| Analysis of variance of the bounded function | `statistic = "Q"` | symmetric errors |
+| Corrected statistic | `statistic = "Qo"` | any distribution of the errors |
+
+The corrected statistic is the default. The data `chickwts` contain the weights
+of 71 chicks fed with six diets.
+
+```{r, fig.alt = "Boxplots of the weights of the chicks for the six diets."}
+boxplot(weight ~ feed, data = chickwts, col = "#DCE8F5", border = "#2C6FBB",
+        xlab = "Diet", ylab = "Weight (g)")
+```
+
+```{r}
+set.seed(2026)
+bsvartest(weight ~ feed, data = chickwts)
+```
+
+In the next example the three groups have the same variance and one
+observation of the first group is an outlier. The classical score statistic
+rejects the equality of the variances, and with $\beta = 0.3$ the three
+statistics do not.
+
+```{r}
+set.seed(1)
+y <- rnorm(90)
+g <- gl(3, 30)
+y[1] <- 8
+round(bsvartest(y, g, beta = 0)$p.values, 4)
+round(bsvartest(y, g, beta = 0.3)$p.values, 4)
+```
+
+With `location = "common"` the groups are assumed to have the same location,
+and the object returned contains the estimates of the locations and of the
+common scale and the sizes of the groups.
+
+### Many variables measured in the same individuals
+
+The data `methylation` contain the methylation at 2000 sites of the genome in
+blood samples of 19 newborns and 19 nonagenarians, a part of the data of Heyn
+et al. (2012). The proportions are analysed in the scale
+$\log_2\{b/(1-b)\}$. At the site `cg05995465` five newborns are separated
+from the rest, and at the site `cg06027620` the dispersion of the
+nonagenarians is larger.
+
+```{r, fig.height = 3.4, fig.alt = "Methylation of the newborns and the nonagenarians at two sites."}
+M <- log2(methylation$b / (1 - methylation$b))
+op <- par(mfrow = c(1, 2), mar = c(3, 3, 2, 1))
+for (s in c("cg05995465", "cg06027620"))
+  stripchart(M[s, ] ~ methylation$group, vertical = TRUE, method = "jitter",
+             pch = 19, col = "#2C6FBB", main = s, ylab = "")
+par(op)
+```
+
+At the first site the classical tests reject the equality of the variances
+and the tests with $\beta = 0.3$ do not. At the second one they reject.
+
+```{r}
+set.seed(1)
+round(bsvartest(M["cg05995465", ], methylation$group, beta = 0)$p.values, 4)
+round(bsvartest(M["cg05995465", ], methylation$group)$p.values, 4)
+signif(bsvartest(M["cg06027620", ], methylation$group)$p.values, 2)
+```
+
+`bsvarscan()` applies the test to every row of a matrix. For each variable it
+gives the corrected statistic `Qo` and the statistic `Rs`, whose denominator
+is the mean over the variables of the estimates used by `Qo`. When the
+distribution of the errors can be assumed to be the same for all the
+variables, up to location and scale, this denominator is estimated with all
+the data, and the test is more powerful with small groups.
+
+```{r}
+set.seed(1)
+sc <- bsvarscan(M[1:300, ], methylation$group)
+sc
+head(sc$table[order(sc$table$p.Rs), ], 4)
+```
+
+For a large number of variables a cluster created with
+`parallel::makeCluster()` can be given in the argument `cl`.
+
 ## Reproducibility
 
 The estimator is searched for from several starting values, some of them
 random, so use `set.seed()` when an exactly reproducible result is needed.
 
-## Reference
+## References
 
 Martin, N. (2026). Robust tests for heteroscedasticity: from
 Breusch-Pagan under normality to Koenker under general errors.
 arXiv:2301.07245v4.
 <https://arxiv.org/abs/2301.07245v4>
+
+Martin, N. (2026). Robust Levene-type tests for homogeneity of variances
+using density power divergence, with application to DNA methylation.
+Zenodo. <https://doi.org/10.5281/zenodo.25691088>

@@ -19,7 +19,11 @@ The main functions are
   \item{\code{\link{bspath}}}{the test-statistics over a grid of values of
     \eqn{\beta}, with a \code{plot} method;}
   \item{\code{\link{bsfit}}}{the restricted minimum density power divergence
-    estimator, with several starting values.}
+    estimator, with several starting values;}
+  \item{\code{\link{bsvartest}}}{the tests of homogeneity of the variances
+    of several groups;}
+  \item{\code{\link{bsvarscan}}}{the same tests for many variables measured
+    in the same individuals.}
 }
 }
 \references{
@@ -31,6 +35,7 @@ arXiv:2301.07245v4.
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://nma-nma-nma.github.io/betascoreBP/}
   \item \url{https://github.com/NMA-NMA-NMA/betascoreBP}
   \item Report bugs at \url{https://github.com/NMA-NMA-NMA/betascoreBP/issues}
 }

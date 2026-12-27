@@ -1,7 +1,7 @@
 Package: betascoreBP
 Type: Package
 Title: Robust Breusch-Pagan and Koenker Tests for Heteroscedasticity
-Version: 0.1.5
+Version: 0.2.0
 Authors@R: person(given = "Nirian",
                   family = "Martin",
                   role = c("aut", "cre"),
@@ -17,12 +17,16 @@ Description: Robust versions of the Breusch-Pagan and Koenker tests for
     null hypothesis for a general error distribution. The estimating equations
     may have several solutions, so the estimator is computed from several
     starting values and the test-statistics can be traced as functions of beta.
+    The same test-statistics are applied to the comparison of the variances of
+    several groups, as robust tests of homogeneity of variances, for one
+    variable or for many variables measured in the same individuals.
     The methods are described in Martin (2026, arXiv:2301.07245v4)
     <doi:10.48550/arXiv.2301.07245>.
 License: GPL (>= 3)
 Encoding: UTF-8
 Depends: R (>= 3.5.0)
-Imports: stats, graphics
+LazyData: true
+Imports: stats, graphics, parallel
 Suggests: 
     testthat (>= 3.0.0),
     lmtest,
@@ -31,7 +35,8 @@ Suggests:
     knitr,
     rmarkdown
 Config/testthat/edition: 3
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 VignetteBuilder: knitr
-URL: https://github.com/NMA-NMA-NMA/betascoreBP
+URL: https://nma-nma-nma.github.io/betascoreBP/,
+    https://github.com/NMA-NMA-NMA/betascoreBP
 BugReports: https://github.com/NMA-NMA-NMA/betascoreBP/issues

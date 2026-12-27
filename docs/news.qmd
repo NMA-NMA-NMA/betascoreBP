@@ -1,0 +1,13 @@
+---
+title: "betascoreBP"
+subtitle: "News"
+format:
+  html:
+    toc: true
+    toc-depth: 1
+    embed-resources: true
+---
+
+[Introduction](index.html) | [Help pages](reference.html) | [CRAN](https://CRAN.R-project.org/package=betascoreBP) | [GitHub](https://github.com/NMA-NMA-NMA/betascoreBP)
+
+{{< include ../NEWS.md >}}

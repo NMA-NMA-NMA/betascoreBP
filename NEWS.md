@@ -1,3 +1,16 @@
+# betascoreBP 0.2.0
+
+* New function `bsvartest()`, robust tests of homogeneity of the variances of
+  several groups, with a location for each group or a common location. With
+  `beta = 0` it gives the score version of the test of Bartlett and the test
+  of Levene with squared deviations.
+* New function `bsvarscan()`, the same tests for many variables measured in
+  the same individuals, with a test-statistic whose denominator is estimated
+  with all the variables. A cluster of the package `parallel` can be used.
+* New data `methylation`, the methylation at 2000 sites of the genome in 19
+  newborns and 19 nonagenarians.
+* The values returned by the other functions do not change.
+
 # betascoreBP 0.1.5
 
 * In `bspath()` the passages of the minimum to another solution are identified

@@ -10,3 +10,16 @@ bibentry(
   url     = "https://arxiv.org/abs/2301.07245v4",
   header  = "To cite betascoreBP or the tests it implements, please use:"
 )
+
+bibentry(
+  bibtype = "Misc",
+  key     = "martin2026levene",
+  title   = paste("Robust Levene-type tests for homogeneity of variances using",
+                  "density power divergence, with application to DNA methylation"),
+  author  = person(given = "Nirian", family = "Martin"),
+  year    = "2026",
+  note    = "Zenodo",
+  doi     = "10.5281/zenodo.25691088",
+  url     = "https://doi.org/10.5281/zenodo.25691088",
+  header  = "For the tests of homogeneity of variances, please use:"
+)

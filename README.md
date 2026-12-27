@@ -4,6 +4,8 @@
 [![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/betascoreBP)](https://CRAN.R-project.org/package=betascoreBP)
 [![R-CMD-check](https://github.com/NMA-NMA-NMA/betascoreBP/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/NMA-NMA-NMA/betascoreBP/actions/workflows/R-CMD-check.yaml)
 
+## Overview
+
 Robust Breusch-Pagan and Koenker tests for heteroscedasticity in linear
 regression models, based on the restricted minimum density power divergence
 estimator.
@@ -35,7 +37,8 @@ remotes::install_github("NMA-NMA-NMA/betascoreBP")
 ```
 
 The default value of `beta` is 0.3 in the CRAN release (version 0.1.0) and 0.15
-in the development version.
+in the development version. The functions `bsvartest()` and `bsvarscan()` and the data
+`methylation` are in the development version.
 
 ## The three test-statistics
 
@@ -105,6 +108,55 @@ lmtest::bptest(price ~ bdrms + lotsize + sqrft, data = hprice1, studentize = FAL
 lmtest::bptest(price ~ bdrms + lotsize + sqrft, data = hprice1, studentize = TRUE)
 ```
 
+## Homogeneity of the variances of several groups
+
+`bsvartest()` compares the variances of several groups. The test-statistics
+are sums of squares between groups of a function of the standardized
+residuals which is bounded for `beta > 0`, so that a few outliers do not
+change the decision. The default test-statistic has the chi-square
+distribution under the null hypothesis for any distribution of the errors.
+
+```r
+# weights of chicks fed with six diets
+bsvartest(weight ~ feed, data = chickwts)
+
+# three groups with the same variance and one outlier in the first one
+set.seed(1)
+y <- rnorm(90); g <- gl(3, 30); y[1] <- 8
+bsvartest(y, g, beta = 0)$p.values     # classical tests
+bsvartest(y, g)$p.values               # beta = 0.3
+```
+
+| Statistic | Function argument | Valid under |
+|---|---|---|
+| Score statistic of the normal model | `statistic = "R"` | normal errors |
+| Analysis of variance of the bounded function | `statistic = "Q"` | symmetric errors |
+| Corrected statistic | `statistic = "Qo"` | any distribution of the errors |
+
+With `location = "common"` the groups are assumed to have the same location.
+
+These tests are described in
+
+> Martin, N. (2026). Robust Levene-type tests for homogeneity of variances
+> using density power divergence, with application to DNA methylation.
+> Zenodo. <https://doi.org/10.5281/zenodo.25691088>
+
+`bsvarscan()` applies the test to many variables measured in the same
+individuals, the rows of a matrix. Besides the corrected statistic of each
+variable it gives a statistic whose denominator is estimated with all the
+variables, which is more powerful with small groups when the distribution of
+the errors can be assumed to be the same for all of them. The data
+`methylation` contain the methylation at 2000 sites of the genome in 19
+newborns and 19 nonagenarians.
+
+```r
+M <- log2(methylation$b / (1 - methylation$b))
+set.seed(1)
+sc <- bsvarscan(M, methylation$group)
+sc
+head(sc$table[order(sc$table$p.Rs), ])
+```
+
 ## Reproducibility
 
 The estimator is searched for from several starting values, some of them
@@ -127,6 +179,12 @@ summary(fit)
 
 Fitted values and residuals are the ones of the observations used in
 the fit.
+
+## Getting help
+
+The help pages and the introduction to the package are on its
+[website](https://nma-nma-nma.github.io/betascoreBP/). Errors can be reported in the
+[issues](https://github.com/NMA-NMA-NMA/betascoreBP/issues) of the repository.
 
 ## License
 

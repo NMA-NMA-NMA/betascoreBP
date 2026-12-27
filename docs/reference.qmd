@@ -1,0 +1,38 @@
+---
+title: "betascoreBP"
+subtitle: "Help pages of the functions and of the data"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    html-math-method: mathml
+---
+
+[Introduction](index.html) | [News](news.html) | [CRAN](https://CRAN.R-project.org/package=betascoreBP) | [GitHub](https://github.com/NMA-NMA-NMA/betascoreBP)
+
+These are the help pages of the version `r packageVersion("betascoreBP")` of the package, the ones shown in R with `?bstest`, `?bspath` and so on.
+
+```{r}
+#| echo: false
+#| results: asis
+topics <- c("bstest", "bspath", "bsfit", "whiteterms", "bsare", "bsvartest", "bsvarscan", "methylation")
+db <- tools::Rd_db("betascoreBP")
+for (topic in topics) {
+  html <- capture.output(tools::Rd2HTML(db[[paste0(topic, ".Rd")]], no_links = TRUE))
+  html <- paste(html, collapse = "\n")
+  # body of the page, without the header and the footer of the R help system
+  html <- sub("^.*?</table>", "", html)
+  html <- sub("<hr ?/?><div style=\"text-align: center;\">.*$", "", html)
+  html <- sub("<h2[^>]*>", paste0("<h2 id=\"", topic, "\">", topic, ": "), html)
+  for (other in setdiff(topics, topic))
+    html <- gsub(paste0("<code>", other, "</code>"), paste0("<a href=\"#", other, "\"><code>", other, "</code></a>"), html, fixed = TRUE)
+  input <- tempfile(fileext = ".html"); output <- tempfile(fileext = ".md")
+  writeLines(html, input, useBytes = TRUE)
+  rmarkdown::pandoc_convert(input, from = "html", to = "markdown-raw_html", output = output)
+  md <- readLines(output, encoding = "UTF-8")
+  md <- gsub("`([^`]*)`\\{\\.reqn\\}", "$\\1$", md)        # formulas of the help pages
+  cat(md, sep = "\n")
+  cat("\n\n")
+}
+```

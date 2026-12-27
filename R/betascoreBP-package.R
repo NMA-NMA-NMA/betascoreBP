@@ -12,7 +12,11 @@
 #'   \item{\code{\link{bspath}}}{the test-statistics over a grid of values of
 #'     \eqn{\beta}, with a \code{plot} method;}
 #'   \item{\code{\link{bsfit}}}{the restricted minimum density power divergence
-#'     estimator, with several starting values.}
+#'     estimator, with several starting values;}
+#'   \item{\code{\link{bsvartest}}}{the tests of homogeneity of the variances
+#'     of several groups;}
+#'   \item{\code{\link{bsvarscan}}}{the same tests for many variables measured
+#'     in the same individuals.}
 #' }
 #'
 #' @references
