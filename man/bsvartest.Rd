@@ -112,6 +112,10 @@ y[1] <- 8
 bsvartest(y, g, beta = 0)$p.values     # classical tests
 bsvartest(y, g)$p.values               # beta = 0.3
 
+# line widths of 165 chips in 18 runs, with an outlying value in run 16
+bsvartest(width ~ run, data = linewidth, beta = 0)$p.values
+bsvartest(width ~ run, data = linewidth)$p.values
+
 }
 \references{
 Martin, N. (2026). Robust Levene-type tests for homogeneity of variances
@@ -128,6 +132,7 @@ Harold Hotelling}, 278-292. Stanford University Press.
 }
 \seealso{
 \code{\link{bsvarscan}} for many variables measured in the same
-  individuals, and \code{\link{bstest}} for the tests of heteroscedasticity
-  in a linear regression model.
+  individuals, \code{\link{bstest}} for the tests of heteroscedasticity
+  in a linear regression model, and the data \code{\link{linewidth}} and
+  \code{\link{cancersurv}}.
 }

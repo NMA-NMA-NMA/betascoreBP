@@ -1,3 +1,13 @@
+# betascoreBP 0.2.1
+
+* New data `linewidth`, the line widths of 165 chips in the 18 runs of an
+  experiment on the fabrication of integrated circuits, with an outlying
+  value which changes the classical tests of homogeneity of variances.
+* New data `cancersurv`, the survival times of 64 cancer patients according
+  to the affected organ.
+* Examples with both data in the help pages and in the vignette. The
+  functions do not change.
+
 # betascoreBP 0.2.0
 
 * New function `bsvartest()`, robust tests of homogeneity of the variances of

@@ -36,3 +36,97 @@
 #' bsvartest(M["cg05995465", ], methylation$group)
 #' bsvartest(M["cg05995465", ], methylation$group, beta = 0)
 "methylation"
+
+#' Line widths in the fabrication of integrated circuits
+#'
+#' Line widths after the etching, in micrometres, of 165 chips in the 18 runs
+#' of the experiment of Phadke, Kackar, Speeney and Grieco (1983).
+#'
+#' Each run is a combination of levels of nine factors of the process of
+#' forming contact windows, chosen with the orthogonal array
+#' \eqn{L_{18}}{L18}. Two wafers were made in each run and the line width was
+#' measured at five chips of each wafer. One wafer of run 5 broke and runs 15
+#' and 18 had a single wafer.
+#'
+#' The value 1.22 of run 16 was pointed out as an outlier by McCullagh and
+#' Pregibon (1987), and Boos and Brownie (1989) compared several tests of
+#' homogeneity of the variances of the runs with and without it. Both
+#' analyses use the data as printed in Table III of the source, which are the
+#' ones given here. The means and the standard deviations of Table IX of the
+#' source, on which its own analysis is based, do not agree with them in runs
+#' 6, 7, 10, 16 and 18, and for run 16 they are the ones obtained with 2.22
+#' in the place of 1.22.
+#'
+#' @format A data frame with 165 rows and 12 variables.
+#' \describe{
+#'   \item{\code{width}}{Line width, in micrometres.}
+#'   \item{\code{run}}{A factor with the run, from 1 to 18.}
+#'   \item{\code{wafer}}{Wafer within the run, 1 or 2.}
+#'   \item{\code{position}}{A factor with the position of the chip in the
+#'     wafer, \code{"top"}, \code{"center"}, \code{"bottom"}, \code{"left"} or
+#'     \code{"right"}.}
+#'   \item{\code{A}, \code{BD}, \code{C}, \code{E}, \code{F}, \code{G},
+#'     \code{H}, \code{I}}{Levels in the run of the factors of the orthogonal
+#'     array: mask dimension, viscosity and bake temperature, spin speed, bake
+#'     time, aperture, exposure time, developing time and etch time.}
+#' }
+#'
+#' @source Phadke, M. S., Kackar, R. N., Speeney, D. V. and Grieco, M. J.
+#'   (1983). Off-line quality control in integrated circuit fabrication using
+#'   experimental design. \emph{The Bell System Technical Journal}, 62,
+#'   1273-1309. Tables II and III.
+#'
+#' @references
+#' Boos, D. D. and Brownie, C. (1989). Bootstrap methods for testing
+#' homogeneity of variances. \emph{Technometrics}, 31, 69-82.
+#'
+#' McCullagh, P. and Pregibon, D. (1987). k-statistics and dispersion effects
+#' in regression. \emph{The Annals of Statistics}, 15, 202-219.
+#'
+#' @examples
+#' boxplot(width ~ run, data = linewidth, xlab = "Run", ylab = "Line width")
+#' without <- subset(linewidth, !(run == 16 & width == 1.22))
+#' # classical tests, with and without the outlying value
+#' bsvartest(width ~ run, data = linewidth, beta = 0)$p.values
+#' bsvartest(width ~ run, data = without, beta = 0)$p.values
+#' # beta = 0.3
+#' set.seed(1)
+#' bsvartest(width ~ run, data = linewidth)$p.values
+#' bsvartest(width ~ run, data = without)$p.values
+"linewidth"
+
+#' Survival times of cancer patients by organ
+#'
+#' Survival times, in days, of 64 cancer patients according to the affected
+#' organ, from the study of Cameron and Pauling (1978) on supplemental
+#' ascorbate, as given by Boos, Duan and Liu (2023).
+#'
+#' The times are skewed to the right and their dispersion differs between the
+#' organs. Boos, Duan and Liu (2023) use them to compare the scales of the
+#' groups, and with the logarithms of the times the homogeneity is not
+#' rejected.
+#'
+#' @format A data frame with 64 rows and 2 variables.
+#' \describe{
+#'   \item{\code{days}}{Survival time, in days.}
+#'   \item{\code{organ}}{A factor with the organ, \code{"stomach"},
+#'     \code{"bronchus"}, \code{"colon"}, \code{"ovary"} or \code{"breast"}.}
+#' }
+#'
+#' @source Boos, D. D., Duan, K. and Liu, X. (2023). Pairwise comparisons for
+#'   Levene-style variability parameters. \emph{Communications in Statistics -
+#'   Simulation and Computation}, 52, 1562-1576. Section 6.
+#'
+#' @references
+#' Cameron, E. and Pauling, L. (1978). Supplemental ascorbate in the
+#' supportive treatment of cancer: reevaluation of prolongation of survival
+#' times in terminal human cancer. \emph{Proceedings of the National Academy
+#' of Sciences of the United States of America}, 75, 4538-4542.
+#'
+#' @examples
+#' boxplot(days ~ organ, data = cancersurv, xlab = "", ylab = "Days")
+#' set.seed(1)
+#' bsvartest(days ~ organ, data = cancersurv, beta = 0)
+#' bsvartest(days ~ organ, data = cancersurv)
+#' bsvartest(log(days) ~ organ, data = cancersurv)
+"cancersurv"

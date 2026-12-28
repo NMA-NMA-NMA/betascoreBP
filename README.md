@@ -38,7 +38,7 @@ remotes::install_github("NMA-NMA-NMA/betascoreBP")
 
 The default value of `beta` is 0.3 in the CRAN release (version 0.1.0) and 0.15
 in the development version. The functions `bsvartest()` and `bsvarscan()` and the data
-`methylation` are in the development version.
+`methylation`, `linewidth` and `cancersurv` are in the development version.
 
 ## The three test-statistics
 

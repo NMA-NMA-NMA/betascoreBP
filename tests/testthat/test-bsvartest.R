@@ -63,3 +63,17 @@ test_that("missing values are omitted and wrong inputs give an error", {
   expect_error(bsvartest(y, c(1, rep(2, 39))), "at least two observations")
   expect_error(bsvartest(y ~ g + y2, data = data.frame(y, g, y2)), "y ~ g")
 })
+
+test_that("the data linewidth and cancersurv give the published summaries", {
+  v <- tapply(linewidth$width, linewidth$run, var)
+  expect_equal(nrow(linewidth), 165)
+  expect_equal(round(as.vector(v[c(1, 5, 16)]), 3), c(0.012, 0.161, 0.371))
+  expect_equal(round(as.vector(tapply(cancersurv$days, cancersurv$organ, sd)), 1),
+               c(346.3, 209.9, 427.2, 1098.6, 1239.0))
+  tt <- bsvartest(width ~ run, data = linewidth, beta = 0)
+  r <- linewidth$width - ave(linewidth$width, linewidth$run)
+  u <- r^2 / mean(r^2) - 1
+  expect_equal(tt$statistics[["Q"]], 165 * sum(table(linewidth$run) * tapply(u, linewidth$run, mean)^2) / sum(u^2),
+               tolerance = 1e-8)
+  expect_equal(unname(tt$parameter), 17)
+})

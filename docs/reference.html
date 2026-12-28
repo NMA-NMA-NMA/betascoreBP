@@ -3095,6 +3095,8 @@ vertical-align: -.125em;
   <li><a href="#bsvartest" id="toc-bsvartest" class="nav-link" data-scroll-target="#bsvartest">bsvartest: Robust tests of homogeneity of variances of several groups</a></li>
   <li><a href="#bsvarscan" id="toc-bsvarscan" class="nav-link" data-scroll-target="#bsvarscan">bsvarscan: Robust tests of homogeneity of variances for many variables</a></li>
   <li><a href="#methylation" id="toc-methylation" class="nav-link" data-scroll-target="#methylation">methylation: DNA methylation of newborns and nonagenarians</a></li>
+  <li><a href="#linewidth" id="toc-linewidth" class="nav-link" data-scroll-target="#linewidth">linewidth: Line widths in the fabrication of integrated circuits</a></li>
+  <li><a href="#cancersurv" id="toc-cancersurv" class="nav-link" data-scroll-target="#cancersurv">cancersurv: Survival times of cancer patients by organ</a></li>
   </ul>
 </nav>
 </div>
@@ -3121,7 +3123,7 @@ vertical-align: -.125em;
 
 
 <p><a href="index.html">Introduction</a> | <a href="news.html">News</a> | <a href="https://CRAN.R-project.org/package=betascoreBP">CRAN</a> | <a href="https://github.com/NMA-NMA-NMA/betascoreBP">GitHub</a></p>
-<p>These are the help pages of the version 0.2.0 of the package, the ones shown in R with <code>?bstest</code>, <code>?bspath</code> and so on.</p>
+<p>These are the help pages of the version 0.2.1 of the package, the ones shown in R with <code>?bstest</code>, <code>?bspath</code> and so on.</p>
 <section id="bstest" class="level2">
 <h2 class="anchored" data-anchor-id="bstest">bstest: Robust Breusch-Pagan and Koenker tests for heteroscedasticity</h2>
 <section id="description" class="level3">
@@ -3679,7 +3681,7 @@ vertical-align: -.125em;
 </section>
 <section id="see-also-3" class="level3">
 <h3 class="anchored" data-anchor-id="see-also-3">See Also</h3>
-<p><a href="#bsvarscan"><code>bsvarscan</code></a> for many variables measured in the same individuals, and <a href="#bstest"><code>bstest</code></a> for the tests of heteroscedasticity in a linear regression model.</p>
+<p><a href="#bsvarscan"><code>bsvarscan</code></a> for many variables measured in the same individuals, <a href="#bstest"><code>bstest</code></a> for the tests of heteroscedasticity in a linear regression model, and the data <a href="#linewidth"><code>linewidth</code></a> and <a href="#cancersurv"><code>cancersurv</code></a>.</p>
 </section>
 <section id="examples-5" class="level3">
 <h3 class="anchored" data-anchor-id="examples-5">Examples</h3>
@@ -3692,7 +3694,11 @@ vertical-align: -.125em;
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">gl</span>(<span class="dv">3</span>, <span class="dv">30</span>)</span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>y[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="dv">8</span></span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(y, g, <span class="at">beta =</span> <span class="dv">0</span>)<span class="sc">$</span>p.values     <span class="co"># classical tests</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(y, g)<span class="sc">$</span>p.values               <span class="co"># beta = 0.3</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(y, g)<span class="sc">$</span>p.values               <span class="co"># beta = 0.3</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co"># line widths of 165 chips in 18 runs, with an outlying value in run 16</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(width <span class="sc">~</span> run, <span class="at">data =</span> linewidth, <span class="at">beta =</span> <span class="dv">0</span>)<span class="sc">$</span>p.values</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(width <span class="sc">~</span> run, <span class="at">data =</span> linewidth)<span class="sc">$</span>p.values</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="bsvarscan" class="level2">
@@ -3842,6 +3848,114 @@ vertical-align: -.125em;
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(M[<span class="st">&quot;cg06027620&quot;</span>, ], methylation<span class="sc">$</span>group)</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(M[<span class="st">&quot;cg05995465&quot;</span>, ], methylation<span class="sc">$</span>group)</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(M[<span class="st">&quot;cg05995465&quot;</span>, ], methylation<span class="sc">$</span>group, <span class="at">beta =</span> <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="linewidth" class="level2">
+<h2 class="anchored" data-anchor-id="linewidth">linewidth: Line widths in the fabrication of integrated circuits</h2>
+<section id="description-8" class="level3">
+<h3 class="anchored" data-anchor-id="description-8">Description</h3>
+<p>Line widths after the etching, in micrometres, of 165 chips in the 18 runs of the experiment of Phadke, Kackar, Speeney and Grieco (1983).</p>
+</section>
+<section id="usage-8" class="level3">
+<h3 class="anchored" data-anchor-id="usage-8">Usage</h3>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>linewidth</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="format-1" class="level3">
+<h3 class="anchored" data-anchor-id="format-1">Format</h3>
+<p>A data frame with 165 rows and 12 variables.</p>
+<dl>
+<dt><code>width</code></dt>
+<dd>
+<p>Line width, in micrometres.</p>
+</dd>
+<dt><code>run</code></dt>
+<dd>
+<p>A factor with the run, from 1 to 18.</p>
+</dd>
+<dt><code>wafer</code></dt>
+<dd>
+<p>Wafer within the run, 1 or 2.</p>
+</dd>
+<dt><code>position</code></dt>
+<dd>
+<p>A factor with the position of the chip in the wafer, <code>&quot;top&quot;</code>, <code>&quot;center&quot;</code>, <code>&quot;bottom&quot;</code>, <code>&quot;left&quot;</code> or <code>&quot;right&quot;</code>.</p>
+</dd>
+<dt><code>A</code>, <code>BD</code>, <code>C</code>, <code>E</code>, <code>F</code>, <code>G</code>, <code>H</code>, <code>I</code></dt>
+<dd>
+<p>Levels in the run of the factors of the orthogonal array: mask dimension, viscosity and bake temperature, spin speed, bake time, aperture, exposure time, developing time and etch time.</p>
+</dd>
+</dl>
+</section>
+<section id="details-7" class="level3">
+<h3 class="anchored" data-anchor-id="details-7">Details</h3>
+<p>Each run is a combination of levels of nine factors of the process of forming contact windows, chosen with the orthogonal array <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>18</mn></msub><annotation encoding="application/x-tex">L_{18}</annotation></semantics></math>. Two wafers were made in each run and the line width was measured at five chips of each wafer. One wafer of run 5 broke and runs 15 and 18 had a single wafer.</p>
+<p>The value 1.22 of run 16 was pointed out as an outlier by McCullagh and Pregibon (1987), and Boos and Brownie (1989) compared several tests of homogeneity of the variances of the runs with and without it. Both analyses use the data as printed in Table III of the source, which are the ones given here. The means and the standard deviations of Table IX of the source, on which its own analysis is based, do not agree with them in runs 6, 7, 10, 16 and 18, and for run 16 they are the ones obtained with 2.22 in the place of 1.22.</p>
+</section>
+<section id="source-1" class="level3">
+<h3 class="anchored" data-anchor-id="source-1">Source</h3>
+<p>Phadke, M. S., Kackar, R. N., Speeney, D. V. and Grieco, M. J. (1983). Off-line quality control in integrated circuit fabrication using experimental design. <em>The Bell System Technical Journal</em>, 62, 1273-1309. Tables II and III.</p>
+</section>
+<section id="references-5" class="level3">
+<h3 class="anchored" data-anchor-id="references-5">References</h3>
+<p>Boos, D. D. and Brownie, C. (1989). Bootstrap methods for testing homogeneity of variances. <em>Technometrics</em>, 31, 69-82.</p>
+<p>McCullagh, P. and Pregibon, D. (1987). k-statistics and dispersion effects in regression. <em>The Annals of Statistics</em>, 15, 202-219.</p>
+</section>
+<section id="examples-8" class="level3">
+<h3 class="anchored" data-anchor-id="examples-8">Examples</h3>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(width <span class="sc">~</span> run, <span class="at">data =</span> linewidth, <span class="at">xlab =</span> <span class="st">&quot;Run&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Line width&quot;</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>without <span class="ot">&lt;-</span> <span class="fu">subset</span>(linewidth, <span class="sc">!</span>(run <span class="sc">==</span> <span class="dv">16</span> <span class="sc">&amp;</span> width <span class="sc">==</span> <span class="fl">1.22</span>))</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># classical tests, with and without the outlying value</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(width <span class="sc">~</span> run, <span class="at">data =</span> linewidth, <span class="at">beta =</span> <span class="dv">0</span>)<span class="sc">$</span>p.values</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(width <span class="sc">~</span> run, <span class="at">data =</span> without, <span class="at">beta =</span> <span class="dv">0</span>)<span class="sc">$</span>p.values</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co"># beta = 0.3</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(width <span class="sc">~</span> run, <span class="at">data =</span> linewidth)<span class="sc">$</span>p.values</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(width <span class="sc">~</span> run, <span class="at">data =</span> without)<span class="sc">$</span>p.values</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="cancersurv" class="level2">
+<h2 class="anchored" data-anchor-id="cancersurv">cancersurv: Survival times of cancer patients by organ</h2>
+<section id="description-9" class="level3">
+<h3 class="anchored" data-anchor-id="description-9">Description</h3>
+<p>Survival times, in days, of 64 cancer patients according to the affected organ, from the study of Cameron and Pauling (1978) on supplemental ascorbate, as given by Boos, Duan and Liu (2023).</p>
+</section>
+<section id="usage-9" class="level3">
+<h3 class="anchored" data-anchor-id="usage-9">Usage</h3>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>cancersurv</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="format-2" class="level3">
+<h3 class="anchored" data-anchor-id="format-2">Format</h3>
+<p>A data frame with 64 rows and 2 variables.</p>
+<dl>
+<dt><code>days</code></dt>
+<dd>
+<p>Survival time, in days.</p>
+</dd>
+<dt><code>organ</code></dt>
+<dd>
+<p>A factor with the organ, <code>&quot;stomach&quot;</code>, <code>&quot;bronchus&quot;</code>, <code>&quot;colon&quot;</code>, <code>&quot;ovary&quot;</code> or <code>&quot;breast&quot;</code>.</p>
+</dd>
+</dl>
+</section>
+<section id="details-8" class="level3">
+<h3 class="anchored" data-anchor-id="details-8">Details</h3>
+<p>The times are skewed to the right and their dispersion differs between the organs. Boos, Duan and Liu (2023) use them to compare the scales of the groups, and with the logarithms of the times the homogeneity is not rejected.</p>
+</section>
+<section id="source-2" class="level3">
+<h3 class="anchored" data-anchor-id="source-2">Source</h3>
+<p>Boos, D. D., Duan, K. and Liu, X. (2023). Pairwise comparisons for Levene-style variability parameters. <em>Communications in Statistics - Simulation and Computation</em>, 52, 1562-1576. Section 6.</p>
+</section>
+<section id="references-6" class="level3">
+<h3 class="anchored" data-anchor-id="references-6">References</h3>
+<p>Cameron, E. and Pauling, L. (1978). Supplemental ascorbate in the supportive treatment of cancer: reevaluation of prolongation of survival times in terminal human cancer. <em>Proceedings of the National Academy of Sciences of the United States of America</em>, 75, 4538-4542.</p>
+</section>
+<section id="examples-9" class="level3">
+<h3 class="anchored" data-anchor-id="examples-9">Examples</h3>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(days <span class="sc">~</span> organ, <span class="at">data =</span> cancersurv, <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Days&quot;</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(days <span class="sc">~</span> organ, <span class="at">data =</span> cancersurv, <span class="at">beta =</span> <span class="dv">0</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(days <span class="sc">~</span> organ, <span class="at">data =</span> cancersurv)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(<span class="fu">log</span>(days) <span class="sc">~</span> organ, <span class="at">data =</span> cancersurv)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 

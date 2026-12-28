@@ -233,6 +233,28 @@ With `location = "common"` the groups are assumed to have the same location,
 and the object returned contains the estimates of the locations and of the
 common scale and the sizes of the groups.
 
+### An outlying value in published data
+
+The data `linewidth` contain the line widths of 165 chips in the 18 runs of an
+experiment on the fabrication of integrated circuits (Phadke et al., 1983).
+The value 1.22 of run 16 was pointed out as an outlier by McCullagh and
+Pregibon (1987), and Boos and Brownie (1989) compared several tests of
+homogeneity of the variances of the runs with and without it.
+
+```{r}
+without <- subset(linewidth, !(run == 16 & width == 1.22))
+set.seed(1)
+round(rbind("beta = 0, all the data"         = bsvartest(width ~ run, data = linewidth, beta = 0)$p.values,
+            "beta = 0, without that value"   = bsvartest(width ~ run, data = without, beta = 0)$p.values,
+            "beta = 0.3, all the data"       = bsvartest(width ~ run, data = linewidth)$p.values,
+            "beta = 0.3, without that value" = bsvartest(width ~ run, data = without)$p.values), 4)
+```
+
+With $\beta = 0$ the p-values of the statistics which do not assume normal
+errors change by an order of magnitude when that value is removed, and with
+$\beta = 0.3$ they hardly change. The runs have ten or five observations, so
+that the chi-square distribution is a rough approximation.
+
 ### Many variables measured in the same individuals
 
 The data `methylation` contain the methylation at 2000 sites of the genome in
@@ -285,6 +307,9 @@ random, so use `set.seed()` when an exactly reproducible result is needed.
 
 ## References
 
+Boos, D. D. and Brownie, C. (1989). Bootstrap methods for testing
+homogeneity of variances. *Technometrics*, 31, 69-82.
+
 Martin, N. (2026). Robust tests for heteroscedasticity: from
 Breusch-Pagan under normality to Koenker under general errors.
 arXiv:2301.07245v4.
@@ -293,3 +318,10 @@ arXiv:2301.07245v4.
 Martin, N. (2026). Robust Levene-type tests for homogeneity of variances
 using density power divergence, with application to DNA methylation.
 Zenodo. <https://doi.org/10.5281/zenodo.25691088>
+
+McCullagh, P. and Pregibon, D. (1987). k-statistics and dispersion effects
+in regression. *The Annals of Statistics*, 15, 202-219.
+
+Phadke, M. S., Kackar, R. N., Speeney, D. V. and Grieco, M. J. (1983).
+Off-line quality control in integrated circuit fabrication using
+experimental design. *The Bell System Technical Journal*, 62, 1273-1309.
