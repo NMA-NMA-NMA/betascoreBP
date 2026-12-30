@@ -1,4 +1,4 @@
-#' betascoreBP: Robust Breusch-Pagan and Koenker Tests for Heteroscedasticity
+#' betascoreBP: Robust Beta-Score Tests for Linear Regression Models
 #'
 #' Robust versions of the Breusch-Pagan and Koenker tests for heteroscedasticity
 #' in linear regression models, based on the restricted minimum density power
@@ -16,7 +16,9 @@
 #'   \item{\code{\link{bsvartest}}}{the tests of homogeneity of the variances
 #'     of several groups;}
 #'   \item{\code{\link{bsvarscan}}}{the same tests for many variables measured
-#'     in the same individuals.}
+#'     in the same individuals;}
+#'   \item{\code{\link{bscoeftest}}}{the tests for a subset of the coefficients
+#'     of the regression model.}
 #' }
 #'
 #' @references

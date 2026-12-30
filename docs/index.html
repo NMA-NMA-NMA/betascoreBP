@@ -3105,6 +3105,7 @@ vertical-align: -.125em;
   <li><a href="#an-outlying-value-in-published-data" id="toc-an-outlying-value-in-published-data" class="nav-link" data-scroll-target="#an-outlying-value-in-published-data">An outlying value in published data</a></li>
   <li><a href="#many-variables-measured-in-the-same-individuals" id="toc-many-variables-measured-in-the-same-individuals" class="nav-link" data-scroll-target="#many-variables-measured-in-the-same-individuals">Many variables measured in the same individuals</a></li>
   </ul></li>
+  <li><a href="#tests-for-the-regression-coefficients" id="toc-tests-for-the-regression-coefficients" class="nav-link" data-scroll-target="#tests-for-the-regression-coefficients">Tests for the regression coefficients</a></li>
   <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
   <li><a href="#functions" id="toc-functions" class="nav-link" data-scroll-target="#functions">Functions</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
@@ -3116,7 +3117,7 @@ vertical-align: -.125em;
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">betascoreBP</h1>
-<p class="subtitle lead">Robust Breusch-Pagan and Koenker tests for heteroscedasticity</p>
+<p class="subtitle lead">Robust beta-score tests for linear regression models</p>
 </div>
 
 
@@ -3140,7 +3141,7 @@ vertical-align: -.125em;
 
 
 <p><a href="reference.html">Help pages</a> | <a href="news.html">News</a> | <a href="https://CRAN.R-project.org/package=betascoreBP">CRAN</a> | <a href="https://github.com/NMA-NMA-NMA/betascoreBP">GitHub</a> | <a href="https://arxiv.org/abs/2301.07245">arXiv:2301.07245</a></p>
-<p>This page has been built with the version 0.2.1 of the package.</p>
+<p>This page has been built with the version 0.3.0 of the package.</p>
 <section id="the-problem" class="level2">
 <h2 class="anchored" data-anchor-id="the-problem">The problem</h2>
 <p>The Breusch-Pagan test and its studentized version due to Koenker are among the most widely used diagnostics in applied econometrics. Both are built on the least squares residuals, and a few outlying observations can therefore lead to a spurious rejection of homoscedasticity, or hide the heteroscedasticity that is really there.</p>
@@ -3153,7 +3154,7 @@ vertical-align: -.125em;
 <p>Or install the development version from GitHub:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(&quot;remotes&quot;)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;NMA-NMA-NMA/betascoreBP&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The default value of <code>beta</code> is 0.3 in the CRAN release (version 0.1.0) and 0.15 in the development version. The functions <code>bsvartest()</code> and <code>bsvarscan()</code> and the data <code>methylation</code>, <code>linewidth</code> and <code>cancersurv</code> are in the development version.</p>
+<p>The default value of <code>beta</code> is 0.3 in the CRAN release (version 0.1.0) and 0.15 in the development version. The functions <code>bsvartest()</code> and <code>bsvarscan()</code> and the data <code>methylation</code>, <code>linewidth</code>, <code>cancersurv</code> and <code>growth</code> are in the development version.</p>
 </section>
 <section id="three-test-statistics" class="level2">
 <h2 class="anchored" data-anchor-id="three-test-statistics">Three test-statistics</h2>
@@ -3522,6 +3523,73 @@ vertical-align: -.125em;
 </div>
 <p>For a large number of variables a cluster created with <code>parallel::makeCluster()</code> can be given in the argument <code>cl</code>.</p>
 </section>
+</section>
+<section id="tests-for-the-regression-coefficients" class="level2">
+<h2 class="anchored" data-anchor-id="tests-for-the-regression-coefficients">Tests for the regression coefficients</h2>
+<p><code>bscoeftest()</code> tests the hypothesis that a subset of the coefficients of the linear regression model are zero. Only the model under the null hypothesis is fitted, and the test-statistic is the explained sum of squares of the regression of a bounded function of its standardized residuals on the explanatory variables of the complete model, divided by the sample second order moment of that function. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math> it is the classical score test, which is equivalent to the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> test.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Statistic</th>
+<th>Function argument</th>
+<th>Valid under</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Score statistic of the normal model</td>
+<td><code>statistic = &quot;R&quot;</code></td>
+<td>normal errors</td>
+</tr>
+<tr class="even">
+<td>With the sample second order moment</td>
+<td><code>statistic = &quot;Q&quot;</code></td>
+<td>any distribution of the errors</td>
+</tr>
+</tbody>
+</table>
+<p>The data <code>airquality</code> contain daily measurements of air quality in New York in 1973. For the 24 days of May without missing values, the significance of the temperature in the regression of the ozone concentration on the solar radiation, the wind speed and the temperature is tested, with the classical test and with the default <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.22</mn></mrow><annotation encoding="application/x-tex">\beta = 0.22</annotation></semantics></math>. The only day with a weight smaller than 0.5 is May 30, the one with the largest ozone concentration.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>air <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">subset</span>(airquality, Month <span class="sc">==</span> <span class="dv">5</span>))</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bscoeftest</span>(Ozone <span class="sc">~</span> Solar.R <span class="sc">+</span> Wind <span class="sc">+</span> Temp, <span class="sc">~</span> Solar.R <span class="sc">+</span> Wind, <span class="at">data =</span> air,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">beta =</span> <span class="dv">0</span>)<span class="sc">$</span>p.value</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.006876302</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>tt <span class="ot">&lt;-</span> <span class="fu">bscoeftest</span>(Ozone <span class="sc">~</span> Solar.R <span class="sc">+</span> Wind <span class="sc">+</span> Temp, <span class="sc">~</span> Solar.R <span class="sc">+</span> Wind, <span class="at">data =</span> air)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>tt</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Beta-score test for the coefficients of a linear regression model</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  (beta = 0.22)</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; data:  Ozone ~ Solar.R + Wind + Temp against Ozone ~ Solar.R + Wind</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Q = 3.2776, df = 1, p-value = 0.07023</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>air<span class="sc">$</span>Day[tt<span class="sc">$</span>weights <span class="sc">&lt;</span> <span class="fl">0.5</span>]</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 30</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The data <code>growth</code> are those of the growth study of De Long and Summers (1991) for 61 countries, which is an example of the documentation of the ROBUSTREG procedure of SAS. The nonequipment investment is not significant at the 5% level with the classical test and it is significant with the default <code>beta</code>, the same conclusion as the one of the M estimation of that documentation. The only country with a weight smaller than 0.5 is Zambia, the outlier which is identified there.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bscoeftest</span>(GDP <span class="sc">~</span> LFG <span class="sc">+</span> GAP <span class="sc">+</span> EQP <span class="sc">+</span> NEQ, <span class="sc">~</span> LFG <span class="sc">+</span> GAP <span class="sc">+</span> EQP, <span class="at">data =</span> growth,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">beta =</span> <span class="dv">0</span>)<span class="sc">$</span>p.value</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> <span class="fu">bscoeftest</span>(GDP <span class="sc">~</span> LFG <span class="sc">+</span> GAP <span class="sc">+</span> EQP <span class="sc">+</span> NEQ, <span class="sc">~</span> LFG <span class="sc">+</span> GAP <span class="sc">+</span> EQP, <span class="at">data =</span> growth)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>tg</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>growth<span class="sc">$</span>country[tg<span class="sc">$</span>weights <span class="sc">&lt;</span> <span class="fl">0.5</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>When the second formula is omitted the model under the null hypothesis only has the intercept. With a factor as explanatory variable it is the hypothesis of equality of the means of several groups, and the p-value can be obtained from permutations, which gives a test whose size does not exceed the significance level for any sample size and any distribution of the errors.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">g =</span> <span class="fu">gl</span>(<span class="dv">3</span>, <span class="dv">15</span>), <span class="at">y =</span> <span class="fu">rnorm</span>(<span class="dv">45</span>) <span class="sc">+</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>), <span class="at">each =</span> <span class="dv">15</span>))</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>y[<span class="dv">1</span>] <span class="ot">&lt;-</span> d<span class="sc">$</span>y[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">15</span>                         <span class="co"># an outlier in the first group</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bscoeftest</span>(y <span class="sc">~</span> g, <span class="at">data =</span> d, <span class="at">beta =</span> <span class="dv">0</span>)<span class="sc">$</span>p.value</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.3704572</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bscoeftest</span>(y <span class="sc">~</span> g, <span class="at">data =</span> d, <span class="at">permutations =</span> <span class="dv">999</span>)<span class="sc">$</span>p.value</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.001</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>These tests are described in</p>
+<blockquote class="blockquote">
+<p>Martin, N. (2026). <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>-score tests for the coefficients of linear regression with generally distributed errors. Zenodo. <a href="https://doi.org/10.5281/zenodo.25799408" class="uri">https://doi.org/10.5281/zenodo.25799408</a></p>
+</blockquote>
 </section>
 <section id="reproducibility" class="level2">
 <h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>

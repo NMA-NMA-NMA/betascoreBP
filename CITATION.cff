@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "To cite betascoreBP or the tests it implements, please use the preferred citation."
 type: software
-title: "betascoreBP: Robust Breusch-Pagan and Koenker Tests for Heteroscedasticity"
+title: "betascoreBP: Robust Beta-Score Tests for Linear Regression Models"
 authors:
   - family-names: "Martín"
     given-names: "Nirian"

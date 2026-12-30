@@ -130,3 +130,42 @@
 #' bsvartest(days ~ organ, data = cancersurv)
 #' bsvartest(log(days) ~ organ, data = cancersurv)
 "cancersurv"
+
+#' Growth of 61 countries from 1960 to 1985
+#'
+#' Growth of the gross domestic product per worker of 61 countries from 1960
+#' to 1985 and four explanatory variables, the data of the growth study of
+#' De Long and Summers (1991).
+#'
+#' Zaman, Rousseeuw and Orhan (2001) analysed these data with robust
+#' regression, and they are an example of the documentation of the ROBUSTREG
+#' procedure of SAS. In the least squares regression of \code{GDP} on the
+#' four explanatory variables the nonequipment investment is not significant
+#' at the 5\% level, and it is significant when Zambia, an outlier in the
+#' response, is not included.
+#'
+#' @format A data frame with 61 rows and 6 variables.
+#' \describe{
+#'   \item{\code{country}}{Name of the country, abbreviated to eight
+#'     characters.}
+#'   \item{\code{GDP}}{Growth of the gross domestic product per worker.}
+#'   \item{\code{LFG}}{Labor force growth.}
+#'   \item{\code{GAP}}{Relative gap of the gross domestic product.}
+#'   \item{\code{EQP}}{Equipment investment.}
+#'   \item{\code{NEQ}}{Nonequipment investment.}
+#' }
+#'
+#' @source De Long, J. B. and Summers, L. H. (1991). Equipment investment and
+#'   economic growth. \emph{The Quarterly Journal of Economics}, 106, 445-502.
+#'
+#' @references
+#' Zaman, A., Rousseeuw, P. J. and Orhan, M. (2001). Econometric applications
+#' of high-breakdown robust regression techniques. \emph{Economics Letters},
+#' 71, 1-8.
+#'
+#' @examples
+#' summary(lm(GDP ~ LFG + GAP + EQP + NEQ, data = growth))$coefficients
+#' tt <- bscoeftest(GDP ~ LFG + GAP + EQP + NEQ, ~ LFG + GAP + EQP, data = growth)
+#' tt
+#' growth$country[tt$weights < 0.5]
+"growth"

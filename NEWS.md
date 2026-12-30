@@ -1,3 +1,20 @@
+# betascoreBP 0.3.0
+
+* New function `bscoeftest()`, robust tests of the hypothesis that a subset of
+  the coefficients of the regression model are zero, which only fit the model
+  under the null hypothesis. With `beta = 0` it gives the classical score
+  test, equivalent to the F test. With dummy variables as explanatory
+  variables it tests the equality of the means of several groups.
+* When the model under the null hypothesis only has the intercept, the
+  p-value can be obtained from permutations with the argument `permutations`.
+* The tuning parameter of the equation of the scale can be different from the
+  one of the coefficients, with the argument `beta.scale`.
+* New data `growth`, the growth of 61 countries from 1960 to 1985 of the
+  study of De Long and Summers (1991), with an outlier in the response.
+* New title of the package, which includes the tests for the regression
+  coefficients and for the homogeneity of variances.
+* The values returned by the other functions do not change.
+
 # betascoreBP 0.2.1
 
 * New data `linewidth`, the line widths of 165 chips in the 18 runs of an

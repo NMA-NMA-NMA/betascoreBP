@@ -23,3 +23,16 @@ bibentry(
   url     = "https://doi.org/10.5281/zenodo.25691088",
   header  = "For the tests of homogeneity of variances, please use:"
 )
+
+bibentry(
+  bibtype = "Misc",
+  key     = "martin2026coef",
+  title   = paste("beta-score tests for the coefficients of linear regression",
+                  "with generally distributed errors"),
+  author  = person(given = "Nirian", family = "Martin"),
+  year    = "2026",
+  note    = "Zenodo",
+  doi     = "10.5281/zenodo.25799408",
+  url     = "https://doi.org/10.5281/zenodo.25799408",
+  header  = "For the tests for the regression coefficients, please use:"
+)

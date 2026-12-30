@@ -2,10 +2,13 @@
 #
 # Weighted least squares for the coefficients and a fixed point for the scale.
 # Returns NULL when the scale leaves the positive half line or the weighted
-# cross-product matrix becomes singular.
-bs_iterate <- function(X, y, beta, b, s2, tol = 1e-10, maxit = 5000) {
+# cross-product matrix becomes singular. The tuning parameter of the equation
+# of the scale is beta.scale, equal to beta for the minimum density power
+# divergence estimator.
+bs_iterate <- function(X, y, beta, b, s2, tol = 1e-10, maxit = 5000,
+                       beta.scale = beta) {
   n <- length(y)
-  cte <- beta / (beta + 1)^1.5
+  cte <- beta.scale / (beta.scale + 1)^1.5
   r <- as.vector(y - X %*% b)
   conv <- FALSE
   for (it in seq_len(maxit)) {
@@ -15,7 +18,7 @@ bs_iterate <- function(X, y, beta, b, s2, tol = 1e-10, maxit = 5000) {
     if (is.null(b.new) || any(!is.finite(b.new))) return(NULL)
     r <- as.vector(y - X %*% b.new)
     for (k in 1:30) {
-      w <- exp(-beta * r^2 / (2 * s2))
+      w <- exp(-beta.scale * r^2 / (2 * s2))
       s2 <- sum(w * r^2) / (sum(w) - n * cte)
       if (!is.finite(s2) || s2 <= 0) return(NULL)
     }
@@ -24,7 +27,7 @@ bs_iterate <- function(X, y, beta, b, s2, tol = 1e-10, maxit = 5000) {
     if (done) { conv <- TRUE; break }
   }
   list(coefficients = b, sigma2 = s2, residuals = r, converged = conv,
-       iter = it, objective = dpd_objective(r, s2, beta))
+       iter = it, objective = dpd_objective(r, s2, beta.scale))
 }
 
 # Internal: are two solutions different? ---------------------------------------
@@ -65,10 +68,12 @@ bs_starts <- function(X, y, nstart) {
 }
 
 # Internal: all the solutions reached from a list of starting values -----------
-bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000) {
+bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000,
+                         beta.scale = beta) {
   sols <- list()
   for (ini in starts) {
-    f <- bs_iterate(X, y, beta, ini$b, ini$s2, tol = tol, maxit = maxit)
+    f <- bs_iterate(X, y, beta, ini$b, ini$s2, tol = tol, maxit = maxit,
+                    beta.scale = beta.scale)
     if (is.null(f) || !f$converged) next
     if (bs_isnew(f, sols)) sols[[length(sols) + 1]] <- f
   }

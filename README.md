@@ -37,8 +37,8 @@ remotes::install_github("NMA-NMA-NMA/betascoreBP")
 ```
 
 The default value of `beta` is 0.3 in the CRAN release (version 0.1.0) and 0.15
-in the development version. The functions `bsvartest()` and `bsvarscan()` and the data
-`methylation`, `linewidth` and `cancersurv` are in the development version.
+in the development version. The functions `bsvartest()`, `bsvarscan()` and `bscoeftest()`
+and the data `methylation`, `linewidth`, `cancersurv` and `growth` are in the development version.
 
 ## The three test-statistics
 
@@ -156,6 +156,72 @@ sc <- bsvarscan(M, methylation$group)
 sc
 head(sc$table[order(sc$table$p.Rs), ])
 ```
+
+## Tests for the regression coefficients
+
+`bscoeftest()` tests the hypothesis that a subset of the coefficients of the
+linear regression model are zero. Only the model under the null hypothesis is
+fitted, and the test-statistic is the explained sum of squares of the
+regression of a bounded function of its standardized residuals on the
+explanatory variables of the complete model, divided by the sample second
+order moment of that function. With `beta = 0` it is the classical score
+test, which is equivalent to the $F$ test.
+
+| Statistic | Function argument | Valid under |
+|---|---|---|
+| Score statistic of the normal model | `statistic = "R"` | normal errors |
+| With the sample second order moment | `statistic = "Q"` | any distribution of the errors |
+
+The data `airquality` contain daily measurements of air quality in New York
+in 1973. For the 24 days of May without missing values, the significance of
+the temperature in the regression of the ozone concentration on the solar
+radiation, the wind speed and the temperature is tested, with the classical
+test and with the default `beta = 0.22`. The only day with a weight smaller
+than 0.5 is May 30, the one with the largest ozone concentration.
+
+```r
+air <- na.omit(subset(airquality, Month == 5))
+bscoeftest(Ozone ~ Solar.R + Wind + Temp, ~ Solar.R + Wind, data = air,
+           beta = 0)$p.value
+tt <- bscoeftest(Ozone ~ Solar.R + Wind + Temp, ~ Solar.R + Wind, data = air)
+tt
+air$Day[tt$weights < 0.5]
+```
+
+The data `growth` are those of the growth study of De Long and Summers (1991)
+for 61 countries, which is an example of the documentation of the ROBUSTREG
+procedure of SAS. The nonequipment investment is not significant at the 5%
+level with the classical test and it is significant with the default `beta`,
+the same conclusion as the one of the M estimation of that documentation. The
+only country with a weight smaller than 0.5 is Zambia, the outlier which is
+identified there.
+
+```r
+bscoeftest(GDP ~ LFG + GAP + EQP + NEQ, ~ LFG + GAP + EQP, data = growth,
+           beta = 0)$p.value
+tg <- bscoeftest(GDP ~ LFG + GAP + EQP + NEQ, ~ LFG + GAP + EQP, data = growth)
+tg
+growth$country[tg$weights < 0.5]
+```
+
+When the second formula is omitted the model under the null hypothesis only
+has the intercept. With a factor as explanatory variable it is the hypothesis
+of equality of the means of several groups, and the p-value can be obtained
+from permutations, which gives a test whose size does not exceed the
+significance level for any sample size and any distribution of the errors.
+
+```r
+set.seed(1)
+d <- data.frame(g = gl(3, 15), y = rnorm(45) + rep(c(0, 1, 2), each = 15))
+d$y[1] <- d$y[1] + 15                         # an outlier in the first group
+bscoeftest(y ~ g, data = d, beta = 0)$p.value
+bscoeftest(y ~ g, data = d, permutations = 999)$p.value
+```
+
+These tests are described in
+
+> Martin, N. (2026). $\beta$-score tests for the coefficients of linear
+> regression with generally distributed errors. Zenodo. <https://doi.org/10.5281/zenodo.25799408>
 
 ## Reproducibility
 
