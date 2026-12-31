@@ -3140,8 +3140,8 @@ vertical-align: -.125em;
 </header>
 
 
-<p><a href="reference.html">Help pages</a> | <a href="news.html">News</a> | <a href="https://CRAN.R-project.org/package=betascoreBP">CRAN</a> | <a href="https://github.com/NMA-NMA-NMA/betascoreBP">GitHub</a> | <a href="https://arxiv.org/abs/2301.07245">arXiv:2301.07245</a></p>
-<p>This page has been built with the version 0.3.0 of the package.</p>
+<p><a href="examples.html">Examples</a> | <a href="reference.html">Help pages</a> | <a href="news.html">News</a> | <a href="https://CRAN.R-project.org/package=betascoreBP">CRAN</a> | <a href="https://github.com/NMA-NMA-NMA/betascoreBP">GitHub</a> | <a href="https://arxiv.org/abs/2301.07245">arXiv:2301.07245</a></p>
+<p>This page has been built with the version 0.3.1 of the package.</p>
 <section id="the-problem" class="level2">
 <h2 class="anchored" data-anchor-id="the-problem">The problem</h2>
 <p>The Breusch-Pagan test and its studentized version due to Koenker are among the most widely used diagnostics in applied econometrics. Both are built on the least squares residuals, and a few outlying observations can therefore lead to a spurious rejection of homoscedasticity, or hide the heteroscedasticity that is really there.</p>
@@ -3154,7 +3154,7 @@ vertical-align: -.125em;
 <p>Or install the development version from GitHub:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(&quot;remotes&quot;)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;NMA-NMA-NMA/betascoreBP&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The default value of <code>beta</code> is 0.3 in the CRAN release (version 0.1.0) and 0.15 in the development version. The functions <code>bsvartest()</code> and <code>bsvarscan()</code> and the data <code>methylation</code>, <code>linewidth</code>, <code>cancersurv</code> and <code>growth</code> are in the development version.</p>
+<p>The default value of <code>beta</code> is 0.3 in the CRAN release (version 0.1.0) and 0.15 in the development version. The functions <code>bsvartest()</code>, <code>bsvarscan()</code> and <code>bscoeftest()</code> and the data <code>methylation</code>, <code>linewidth</code>, <code>cancersurv</code> and <code>growth</code> are in the development version.</p>
 </section>
 <section id="three-test-statistics" class="level2">
 <h2 class="anchored" data-anchor-id="three-test-statistics">Three test-statistics</h2>
@@ -3185,6 +3185,7 @@ vertical-align: -.125em;
 </tbody>
 </table>
 <p>The orthogonalized statistic is the default. It corrects the first order effect of the estimation of the regression coefficients, and it is the only one of the three whose size stays close to the nominal level under normal, contaminated and asymmetric errors.</p>
+<p>With variables of the variance which are not regressors of the model, as in White’s version, <code>type = &quot;generalized&quot;</code> gives the generalized score test-statistic of the same estimating equations, also valid under a general error distribution. When they are regressors it is the orthogonalized one.</p>
 </section>
 <section id="the-housing-price-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-housing-price-data">The Housing Price Data</h2>
@@ -3428,8 +3429,8 @@ vertical-align: -.125em;
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bsvartest</span>(weight <span class="sc">~</span> feed, <span class="at">data =</span> chickwts)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Beta-score test of homogeneity of variances (beta = 0.3, a location</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  for each group)</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Beta-score test of homogeneity of variances (beta = 0.3, a location for</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  each group)</span></span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; data:  weight by feed</span></span>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Qo = 3.8489, df = 5, p-value = 0.5714</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -3562,8 +3563,8 @@ vertical-align: -.125em;
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>tt <span class="ot">&lt;-</span> <span class="fu">bscoeftest</span>(Ozone <span class="sc">~</span> Solar.R <span class="sc">+</span> Wind <span class="sc">+</span> Temp, <span class="sc">~</span> Solar.R <span class="sc">+</span> Wind, <span class="at">data =</span> air)</span>
 <span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>tt</span>
 <span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Beta-score test for the coefficients of a linear regression model</span></span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  (beta = 0.22)</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Beta-score test for the coefficients of a linear regression model (beta</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  = 0.22)</span></span>
 <span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; data:  Ozone ~ Solar.R + Wind + Temp against Ozone ~ Solar.R + Wind</span></span>
 <span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Q = 3.2776, df = 1, p-value = 0.07023</span></span>
@@ -3626,16 +3627,20 @@ vertical-align: -.125em;
 <td>The same tests for many variables measured in the same individuals</td>
 </tr>
 <tr class="even">
+<td><a href="reference.html#bscoeftest"><code>bscoeftest()</code></a></td>
+<td>Robust tests for a subset of the regression coefficients</td>
+</tr>
+<tr class="odd">
 <td><a href="reference.html#bsare"><code>bsare()</code></a></td>
 <td>Pitman asymptotic relative efficiency under normal errors</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="reference.html#whiteterms"><code>whiteterms()</code></a></td>
 <td>White’s variables for the scedastic function</td>
 </tr>
 </tbody>
 </table>
-<p>The names of the table lead to the help page of each function, the one shown in R with <code>?bstest</code>, <code>?bspath</code> and so on. The data are described in <a href="reference.html#methylation"><code>methylation</code></a>, and the changes of each version in the <a href="news.html">news</a>.</p>
+<p>The names of the table lead to the help page of each function, the one shown in R with <code>?bstest</code>, <code>?bspath</code> and so on. The data are described in <a href="reference.html#methylation"><code>methylation</code></a>, <a href="reference.html#linewidth"><code>linewidth</code></a>, <a href="reference.html#cancersurv"><code>cancersurv</code></a> and <a href="reference.html#growth"><code>growth</code></a>. There are more <a href="examples.html">examples</a> with asymmetric and heavy-tailed errors, and the changes of each version in the <a href="news.html">news</a>.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>

@@ -80,6 +80,21 @@ bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000,
   sols
 }
 
+# Internal: does the objective function have a minimum? ------------------------
+#
+# A fit can pass through as many observations as coefficients. When they are a
+# proportion of the observations larger than beta / (1 + beta)^(3/2), the objective
+# function tends to minus infinity as the scale tends to zero.
+bs_check_minimum <- function(X, beta) {
+  if (beta > 0 && ncol(X) / nrow(X) > beta / (1 + beta)^1.5)
+    warning("the regression has ", ncol(X), " coefficients and ", nrow(X),
+            " observations, and with beta = ", format(beta),
+            " the objective function has no minimum; the result is the solution",
+            " of the estimating equations with the smallest value among the ones",
+            " found, and it can depend on the starting values", call. = FALSE)
+  invisible(NULL)
+}
+
 #' Restricted minimum density power divergence estimator
 #'
 #' Fits the linear regression model under the null hypothesis of
@@ -97,6 +112,14 @@ bs_solutions <- function(X, y, beta, starts, tol = 1e-10, maxit = 5000,
 #' subsets of observations chosen at random. Because of the random starts, set
 #' the seed with \code{\link{set.seed}} if an exactly reproducible result is
 #' needed.
+#'
+#' A fit can pass through as many observations as coefficients, and when they
+#' are a proportion of the observations larger than
+#' \eqn{\beta/(1+\beta)^{3/2}}{beta / (1 + beta)^(3/2)}, 0.122 for
+#' \code{beta = 0.15} and 0.202 for \code{beta = 0.3}, the objective function
+#' tends to minus infinity as the scale tends to zero and it has no minimum. A
+#' warning is then given. The solution returned can depend on the starting
+#' values, and a model with fewer coefficients is advisable.
 #'
 #' @param formula A model formula, as in \code{\link[stats]{lm}}. Offset terms
 #'   are not supported and are rejected.
@@ -168,6 +191,7 @@ bs_fit_frame <- function(mf, formula, beta, nstart, tol = 1e-10, maxit = 5000,
                 objective = NA_real_, converged = TRUE, iter = 0L, nroots = 1L)
     if (all.roots) out$roots <- list(out)
   } else {
+    bs_check_minimum(X, beta)
     sols <- bs_solutions(X, y, beta, bs_starts(X, y, nstart), tol = tol, maxit = maxit)
     if (length(sols) == 0L)
       stop("the estimating equations did not converge from any starting value")

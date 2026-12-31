@@ -88,6 +88,14 @@ least squares estimator, a robust start and \code{nstart} exact fits to
 subsets of observations chosen at random. Because of the random starts, set
 the seed with \code{\link{set.seed}} if an exactly reproducible result is
 needed.
+
+A fit can pass through as many observations as coefficients, and when they
+are a proportion of the observations larger than
+\eqn{\beta/(1+\beta)^{3/2}}{beta / (1 + beta)^(3/2)}, 0.122 for
+\code{beta = 0.15} and 0.202 for \code{beta = 0.3}, the objective function
+tends to minus infinity as the scale tends to zero and it has no minimum. A
+warning is then given. The solution returned can depend on the starting
+values, and a model with fewer coefficients is advisable.
 }
 \examples{
 set.seed(1)

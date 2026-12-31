@@ -1,3 +1,18 @@
+# betascoreBP 0.3.1
+
+* `bstest()` has a fourth test-statistic, `type = "generalized"`, the
+  generalized score test-statistic (Boos, 1992) of the same estimating
+  equations. It is the orthogonalized one when the variables of the variance
+  are regressors of the model.
+* `bsfit()` and `bstest()` give a warning when the regression has too many
+  coefficients for the number of observations, so that the objective function
+  of the estimator has no minimum for the value of `beta`.
+* New vignette with examples of asymmetric and heavy-tailed errors: salaries
+  of chief executive officers, savings, wages, visits to the doctor, earnings
+  and subscriptions to journals.
+* The values returned by the other functions, and by `bstest()` with the
+  first three test-statistics, do not change.
+
 # betascoreBP 0.3.0
 
 * New function `bscoeftest()`, robust tests of the hypothesis that a subset of

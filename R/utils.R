@@ -86,6 +86,28 @@ bs_statistics <- function(res, s2, Z, beta) {
     kappa = kappa)
 }
 
+# Internal: generalized score test-statistic (Boos, 1992) --------------------
+# The numerator is the one of the Koenker beta-score test-statistic, and the
+# effect of estimating the regression coefficients is in the covariance matrix.
+bs_generalized <- function(res, s2, X, Z, beta, kappa) {
+  if (is.na(kappa)) return(NA_real_)
+  u <- res / sqrt(s2)
+  eg2 <- exp(-beta * u^2 / 2)
+  v <- eg2 * (u^2 - 1) + beta / (beta + 1)^1.5
+  w <- eg2 * u
+  v <- v - mean(v)
+  w <- w - mean(w)
+  Zc <- scale(Z, center = TRUE, scale = FALSE)
+  Zc <- sweep(Zc, 2, apply(Zc, 2, function(z) sqrt(sum(z^2))), "/")
+  qz <- qr.Q(qr(Zc))
+  dx <- qr(X)
+  qx <- qr.Q(dx)[, seq_len(dx$rank), drop = FALSE]
+  sc <- crossprod(qz, v)
+  covm <- mean(v^2) * diag(ncol(qz)) -
+    (2 * kappa * mean(v * w) - kappa^2 * mean(w^2)) * tcrossprod(crossprod(qz, qx))
+  drop(crossprod(sc, solve(covm, sc)))
+}
+
 #' White's variables for the scedastic function
 #'
 #' Builds the matrix formed by a set of regressors, their squares and their

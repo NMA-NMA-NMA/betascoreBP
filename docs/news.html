@@ -3053,7 +3053,8 @@ vertical-align: -.125em;
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#betascorebp-0.3.0" id="toc-betascorebp-0.3.0" class="nav-link active" data-scroll-target="#betascorebp-0.3.0">betascoreBP 0.3.0</a></li>
+  <li><a href="#betascorebp-0.3.1" id="toc-betascorebp-0.3.1" class="nav-link active" data-scroll-target="#betascorebp-0.3.1">betascoreBP 0.3.1</a></li>
+  <li><a href="#betascorebp-0.3.0" id="toc-betascorebp-0.3.0" class="nav-link" data-scroll-target="#betascorebp-0.3.0">betascoreBP 0.3.0</a></li>
   <li><a href="#betascorebp-0.2.1" id="toc-betascorebp-0.2.1" class="nav-link" data-scroll-target="#betascorebp-0.2.1">betascoreBP 0.2.1</a></li>
   <li><a href="#betascorebp-0.2.0" id="toc-betascorebp-0.2.0" class="nav-link" data-scroll-target="#betascorebp-0.2.0">betascoreBP 0.2.0</a></li>
   <li><a href="#betascorebp-0.1.5" id="toc-betascorebp-0.1.5" class="nav-link" data-scroll-target="#betascorebp-0.1.5">betascoreBP 0.1.5</a></li>
@@ -3087,7 +3088,16 @@ vertical-align: -.125em;
 </header>
 
 
-<p><a href="index.html">Introduction</a> | <a href="reference.html">Help pages</a> | <a href="https://CRAN.R-project.org/package=betascoreBP">CRAN</a> | <a href="https://github.com/NMA-NMA-NMA/betascoreBP">GitHub</a></p>
+<p><a href="index.html">Introduction</a> | <a href="examples.html">Examples</a> | <a href="reference.html">Help pages</a> | <a href="https://CRAN.R-project.org/package=betascoreBP">CRAN</a> | <a href="https://github.com/NMA-NMA-NMA/betascoreBP">GitHub</a></p>
+<section id="betascorebp-0.3.1" class="level1">
+<h1>betascoreBP 0.3.1</h1>
+<ul>
+<li><code>bstest()</code> has a fourth test-statistic, <code>type = &quot;generalized&quot;</code>, the generalized score test-statistic (Boos, 1992) of the same estimating equations. It is the orthogonalized one when the variables of the variance are regressors of the model.</li>
+<li><code>bsfit()</code> and <code>bstest()</code> give a warning when the regression has too many coefficients for the number of observations, so that the objective function of the estimator has no minimum for the value of <code>beta</code>.</li>
+<li>New vignette with examples of asymmetric and heavy-tailed errors: salaries of chief executive officers, savings, wages, visits to the doctor, earnings and subscriptions to journals.</li>
+<li>The values returned by the other functions, and by <code>bstest()</code> with the first three test-statistics, do not change.</li>
+</ul>
+</section>
 <section id="betascorebp-0.3.0" class="level1">
 <h1>betascoreBP 0.3.0</h1>
 <ul>

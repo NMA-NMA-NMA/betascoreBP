@@ -52,6 +52,11 @@ The orthogonalized statistic is the default. It is the only one of the three
 whose size stays close to the nominal level under normal, contaminated and
 asymmetric errors.
 
+With variables of the variance which are not regressors of the model, as in
+White's version, `type = "generalized"` gives the generalized score
+test-statistic of the same estimating equations, also valid under a general
+error distribution. When they are regressors it is the orthogonalized one.
+
 ## A first example
 
 The Housing Price Data of Wooldridge, Example 8.4. Three outlying observations

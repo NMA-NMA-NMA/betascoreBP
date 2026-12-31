@@ -3124,8 +3124,8 @@ vertical-align: -.125em;
 </header>
 
 
-<p><a href="index.html">Introduction</a> | <a href="news.html">News</a> | <a href="https://CRAN.R-project.org/package=betascoreBP">CRAN</a> | <a href="https://github.com/NMA-NMA-NMA/betascoreBP">GitHub</a></p>
-<p>These are the help pages of the version 0.3.0 of the package, the ones shown in R with <code>?bstest</code>, <code>?bspath</code> and so on.</p>
+<p><a href="index.html">Introduction</a> | <a href="examples.html">Examples</a> | <a href="news.html">News</a> | <a href="https://CRAN.R-project.org/package=betascoreBP">CRAN</a> | <a href="https://github.com/NMA-NMA-NMA/betascoreBP">GitHub</a></p>
+<p>These are the help pages of the version 0.3.1 of the package, the ones shown in R with <code>?bstest</code>, <code>?bspath</code> and so on.</p>
 <section id="bstest" class="level2">
 <h2 class="anchored" data-anchor-id="bstest">bstest: Robust Breusch-Pagan and Koenker tests for heteroscedasticity</h2>
 <section id="description" class="level3">
@@ -3139,7 +3139,7 @@ vertical-align: -.125em;
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">varformula =</span> <span class="cn">NULL</span>,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <span class="fu">parent.frame</span>(),</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta =</span> <span class="fl">0.15</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">c</span>(<span class="st">&quot;orthogonalized&quot;</span>, <span class="st">&quot;koenker&quot;</span>, <span class="st">&quot;breusch-pagan&quot;</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">c</span>(<span class="st">&quot;orthogonalized&quot;</span>, <span class="st">&quot;koenker&quot;</span>, <span class="st">&quot;breusch-pagan&quot;</span>, <span class="st">&quot;generalized&quot;</span>),</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">white =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">nstart =</span> <span class="dv">100</span>,</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  ...</span>
@@ -3167,7 +3167,7 @@ vertical-align: -.125em;
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code id="bstest_:_type">type</code></td>
-<td style="text-align: left;">The test-statistic, one of <code>&quot;orthogonalized&quot;</code>, <code>&quot;koenker&quot;</code> or <code>&quot;breusch-pagan&quot;</code>. Partial matching is allowed.</td>
+<td style="text-align: left;">The test-statistic, one of <code>&quot;orthogonalized&quot;</code>, <code>&quot;koenker&quot;</code>, <code>&quot;breusch-pagan&quot;</code> or <code>&quot;generalized&quot;</code>. Partial matching is allowed.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code id="bstest_:_white">white</code></td>
@@ -3186,7 +3186,7 @@ vertical-align: -.125em;
 </section>
 <section id="details" class="level3">
 <h3 class="anchored" data-anchor-id="details">Details</h3>
-<p>Three test-statistics are available.</p>
+<p>Four test-statistics are available.</p>
 <dl>
 <dt><code>&quot;breusch-pagan&quot;</code></dt>
 <dd>
@@ -3198,19 +3198,25 @@ vertical-align: -.125em;
 </dd>
 <dt><code>&quot;orthogonalized&quot;</code></dt>
 <dd>
-<p>The orthogonalized Koenker <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>-score test-statistic, which corrects the first order effect of the estimation of the regression coefficients. It is the only one of the three whose asymptotic distribution under the null hypothesis is chi-square for a general error distribution, and it is the default.</p>
+<p>The orthogonalized Koenker <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>-score test-statistic, which corrects the first order effect of the estimation of the regression coefficients. Its asymptotic distribution under the null hypothesis is chi-square for a general error distribution, and it is the default.</p>
+</dd>
+<dt><code>&quot;generalized&quot;</code></dt>
+<dd>
+<p>The generalized score test-statistic (Boos, 1992) of the same estimating equations, which makes that correction in the variance-covariance matrix. Its asymptotic distribution is the same one, also for a general error distribution.</p>
 </dd>
 </dl>
-<p>If the denominator of the orthogonalization coefficient is too close to zero, a warning is issued and the orthogonalized statistic is <code>NA</code>. The other two statistics remain available.</p>
-<p>For <code>beta &gt; 0</code> the estimating equations may have several solutions, and the estimator is the one with the smallest value of the objective function, searched for from several starting values. See <a href="#bsfit"><code>bsfit</code></a>. When two solutions have close values of the objective function the decision can depend on which one is taken, so it is advisable to look at the test-statistics as functions of <code>beta</code> with <a href="#bspath"><code>bspath</code></a>.</p>
+<p>The orthogonalized and the generalized test-statistics are the same one when the variables driving the heteroscedasticity are regressors of the model, as in the default. They are different when other variables are included, for instance with <code>white = TRUE</code>, and then neither of them is more powerful for every asymmetric distribution of the errors.</p>
+<p>If the denominator of the orthogonalization coefficient is too close to zero, a warning is issued and the last two test-statistics are <code>NA</code>. The other two statistics remain available.</p>
+<p>For <code>beta &gt; 0</code> the estimating equations may have several solutions, and the estimator is the one with the smallest value of the objective function, searched for from several starting values. See <a href="#bsfit"><code>bsfit</code></a>. When two solutions have close values of the objective function the decision can depend on which one is taken, so it is advisable to look at the test-statistics as functions of <code>beta</code> with <a href="#bspath"><code>bspath</code></a>. A warning is given when the regression has too many coefficients for the number of observations, as explained in <a href="#bsfit"><code>bsfit</code></a>.</p>
 <p>The default value <code>beta = 0.15</code> has an efficiency of 95 per cent under normal errors, and <code>beta = 0.3</code> is recommended when contamination is suspected.</p>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Value</h3>
-<p>An object of class <code>&quot;htest&quot;</code>, with the usual components <code>statistic</code>, <code>parameter</code> (the degrees of freedom), <code>p.value</code>, <code>method</code> and <code>data.name</code>, and in addition <code>statistics</code>, the three test-statistics, <code>fit</code>, the restricted fit, and <code>beta</code>.</p>
+<p>An object of class <code>&quot;htest&quot;</code>, with the usual components <code>statistic</code>, <code>parameter</code> (the degrees of freedom), <code>p.value</code>, <code>method</code> and <code>data.name</code>, and in addition <code>statistics</code>, the first three test-statistics, and also the generalized one, <code>G</code>, when <code>type = &quot;generalized&quot;</code>, <code>fit</code>, the restricted fit, and <code>beta</code>.</p>
 </section>
 <section id="references" class="level3">
 <h3 class="anchored" data-anchor-id="references">References</h3>
+<p>Boos, D. D. (1992). On generalized score tests. <em>The American Statistician</em> 46, 327-333.</p>
 <p>Breusch, T. S. and Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. <em>Econometrica</em> 47, 1287-1294.</p>
 <p>Koenker, R. (1981). A note on studentizing a test for heteroscedasticity. <em>Journal of Econometrics</em> 17, 107-112.</p>
 <p>Martin, N. (2026). Robust tests for heteroscedasticity: from Breusch-Pagan under normality to Koenker under general errors. arXiv:2301.07245v4. <a href="https://arxiv.org/abs/2301.07245v4" class="uri">https://arxiv.org/abs/2301.07245v4</a></p>
@@ -3234,7 +3240,8 @@ vertical-align: -.125em;
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">bstest</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2, <span class="at">data =</span> d, <span class="at">beta =</span> <span class="fl">0.3</span>)</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># White&#39;s version</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">bstest</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2, <span class="at">data =</span> d, <span class="at">beta =</span> <span class="fl">0.3</span>, <span class="at">white =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">bstest</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2, <span class="at">data =</span> d, <span class="at">beta =</span> <span class="fl">0.3</span>, <span class="at">white =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">bstest</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2, <span class="at">data =</span> d, <span class="at">beta =</span> <span class="fl">0.3</span>, <span class="at">white =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;generalized&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="bspath" class="level2">
@@ -3488,6 +3495,7 @@ vertical-align: -.125em;
 <section id="details-2" class="level3">
 <h3 class="anchored" data-anchor-id="details-2">Details</h3>
 <p>For <code>beta &gt; 0</code> the weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mi>β</mi><msub><mi>g</mi><mi>i</mi></msub><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\exp\{-\beta g_i/2\}</annotation></semantics></math> are not a monotone function of the residuals, so the estimating equations may have more than one solution. The estimator is the solution with the smallest value of the objective function, and it is searched for from several starting values, the least squares estimator, a robust start and <code>nstart</code> exact fits to subsets of observations chosen at random. Because of the random starts, set the seed with <code>set.seed</code> if an exactly reproducible result is needed.</p>
+<p>A fit can pass through as many observations as coefficients, and when they are a proportion of the observations larger than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\beta/(1+\beta)^{3/2}</annotation></semantics></math>, 0.122 for <code>beta = 0.15</code> and 0.202 for <code>beta = 0.3</code>, the objective function tends to minus infinity as the scale tends to zero and it has no minimum. A warning is then given. The solution returned can depend on the starting values, and a model with fewer coefficients is advisable.</p>
 </section>
 <section id="value-2" class="level3">
 <h3 class="anchored" data-anchor-id="value-2">Value</h3>

@@ -9,7 +9,7 @@ format:
     html-math-method: mathml
 ---
 
-[Introduction](index.html) | [News](news.html) | [CRAN](https://CRAN.R-project.org/package=betascoreBP) | [GitHub](https://github.com/NMA-NMA-NMA/betascoreBP)
+[Introduction](index.html) | [Examples](examples.html) | [News](news.html) | [CRAN](https://CRAN.R-project.org/package=betascoreBP) | [GitHub](https://github.com/NMA-NMA-NMA/betascoreBP)
 
 These are the help pages of the version `r packageVersion("betascoreBP")` of the package, the ones shown in R with `?bstest`, `?bspath` and so on.
 

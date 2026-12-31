@@ -8,6 +8,6 @@ format:
     embed-resources: true
 ---
 
-[Introduction](index.html) | [Help pages](reference.html) | [CRAN](https://CRAN.R-project.org/package=betascoreBP) | [GitHub](https://github.com/NMA-NMA-NMA/betascoreBP)
+[Introduction](index.html) | [Examples](examples.html) | [Help pages](reference.html) | [CRAN](https://CRAN.R-project.org/package=betascoreBP) | [GitHub](https://github.com/NMA-NMA-NMA/betascoreBP)
 
 {{< include ../NEWS.md >}}

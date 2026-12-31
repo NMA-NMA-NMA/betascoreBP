@@ -1,0 +1,195 @@
+---
+title: "Examples with asymmetric and heavy-tailed errors"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Examples with asymmetric and heavy-tailed errors}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 4.2, fig.align = "center")
+con.wooldridge <- requireNamespace("wooldridge", quietly = TRUE)
+con.aer <- requireNamespace("AER", quietly = TRUE)
+```
+
+```{r setup}
+library(betascoreBP)
+```
+
+The errors of a regression with economic data are often asymmetric and
+heavy-tailed. Salaries, savings, expenditures and the number of visits to a
+doctor are not negative, or rarely are, and a few of them are much larger than
+the rest. In these examples a few observations decide the result of the test of
+Koenker, in most of them hiding the heteroscedasticity and in one of them
+creating it. The orthogonalized test, the default of `bstest()`, is valid for
+asymmetric errors and does not require the existence of their moments.
+
+The following function gives the p-values of the test of Koenker, which is the
+case `beta = 0`, and of the orthogonalized test with `beta = 0.15` and
+`beta = 0.3`.
+
+```{r}
+pvalues <- function(formula, data, varformula = NULL) {
+  set.seed(2026)
+  p <- vapply(c(0, 0.15, 0.3),
+              function(b) unname(bstest(formula, varformula, data = data, beta = b)$p.value),
+              numeric(1))
+  setNames(round(p, 4), c("Koenker", "beta = 0.15", "beta = 0.3"))
+}
+```
+
+## Salaries of chief executive officers
+
+The data `ceosal1` of the package wooldridge contain the salaries in 1990 of
+the chief executive officers of 209 firms and the sales of the firms. Does the
+dispersion of the salaries depend on the size of the firm?
+
+```{r, eval = con.wooldridge}
+data("ceosal1", package = "wooldridge")
+rbind("salary"      = pvalues(salary ~ log(sales), ceosal1),
+      "log(salary)" = pvalues(log(salary) ~ log(sales), ceosal1))
+```
+
+The test of Koenker does not find heteroscedasticity in either model.
+The robust test finds it when the response is the salary, and not when it is
+its logarithm, which is the usual response in this problem.
+
+Three salaries are much larger than the rest. When the observations with the
+largest least squares residuals are removed one by one, the decision of the
+test of Koenker depends on how many are removed.
+
+```{r, eval = con.wooldridge}
+o <- order(-abs(residuals(lm(salary ~ log(sales), data = ceosal1))))
+removed <- 0:6
+p <- vapply(removed, function(k) {
+  d <- if (k > 0) ceosal1[-o[seq_len(k)], ] else ceosal1
+  unname(bstest(salary ~ log(sales), data = d, beta = 0)$p.value)
+}, numeric(1))
+setNames(round(p, 3), removed)
+```
+
+The robust test uses the 209 observations, and its decision does not change
+between `beta = 0.1` and `beta = 0.5`.
+
+```{r, eval = con.wooldridge, fig.alt = "The test-statistics across beta for the salaries of chief executive officers, with the chi-square rejection threshold."}
+set.seed(2026)
+plot(bspath(salary ~ log(sales), data = ceosal1, beta = seq(0, 0.5, by = 0.02)))
+```
+
+## Savings and income
+
+The data `saving` of the package wooldridge contain the savings and the income
+of 100 families.
+
+```{r, eval = con.wooldridge}
+data("saving", package = "wooldridge")
+pvalues(sav ~ inc, saving)
+largest <- which.max(abs(residuals(lm(sav ~ inc, data = saving))))
+pvalues(sav ~ inc, saving[-largest, ])
+```
+
+A single family hides the heteroscedasticity from the test of Koenker, which
+rejects the homoscedasticity without it.
+
+## Wages
+
+The data `CPS1985` of the package AER contain the wages of 534 persons. The
+model is the usual one, with the logarithm of the wage explained by education
+and by a quadratic function of experience.
+
+```{r, eval = con.aer}
+data("CPS1985", package = "AER")
+wages <- log(wage) ~ education + experience + I(experience^2)
+pvalues(wages, CPS1985)
+o <- order(-abs(residuals(lm(wages, data = CPS1985))))
+pvalues(wages, CPS1985[-o[1:2], ])
+```
+
+The residuals are almost symmetric and their tails are not very heavy, but two
+persons of the 534 are enough to change the decision of the test of Koenker.
+
+## Visits to the doctor
+
+The data `Medicaid1986` of the package AER contain the number of visits to the
+doctor of 996 persons.
+
+```{r, eval = con.aer}
+data("Medicaid1986", package = "AER")
+visits <- visits ~ age + income + children + school
+pvalues(visits, Medicaid1986)
+z <- residuals(lm(visits, data = Medicaid1986))
+c(skewness = mean(z^3) / mean(z^2)^1.5, kurtosis = mean(z^4) / mean(z^2)^2)
+```
+
+With a kurtosis of this size the squared residuals of a few persons dominate
+the test of Koenker.
+
+## One person which creates the heteroscedasticity
+
+The data `Parade2005` of the package AER contain the earnings of 130 persons,
+11 of them celebrities.
+
+```{r, eval = con.aer}
+data("Parade2005", package = "AER")
+earnings <- log(earnings) ~ age + gender + celebrity
+pvalues(earnings, Parade2005)
+one <- which.max(abs(residuals(lm(earnings, data = Parade2005))))
+Parade2005[one, ]
+pvalues(earnings, Parade2005[-one, ])
+```
+
+Here the effect is the opposite. The test of Koenker rejects the
+homoscedasticity because of one person, and it does not reject it without this
+person. The decision of the robust test is the same in both cases, and no
+observation has to be removed.
+
+## When the orthogonalization changes the decision
+
+The data `Journals` of the package AER contain the number of library
+subscriptions, the price and the number of citations of 180 journals of
+economics.
+
+```{r, eval = con.aer}
+data("Journals", package = "AER")
+decision <- function(type, beta) {
+  set.seed(2026)
+  unname(bstest(subs ~ I(price / citations), data = Journals, type = type,
+                beta = beta)$p.value)
+}
+round(c(koenker = decision("koenker", 0.3),
+        orthogonalized = decision("orthogonalized", 0.3)), 3)
+```
+
+The Koenker beta-score test, `type = "koenker"`, assumes that the errors are
+symmetric, and it rejects the homoscedasticity at the level 0.05. The residuals
+of this regression are asymmetric, and with the correction for the asymmetry
+the p-value is larger than 0.05. When the errors can be assumed to be symmetric
+the first test is preferable in small samples, because it has more power.
+
+## Variables of the variance which are not in the regression
+
+When the variables of the variance are regressors of the model, the
+orthogonalized test-statistic is the generalized score test-statistic of the
+same estimating equations (Boos, 1992). With other variables, such as the
+squares and products of the test of White, they are different, and both are
+valid for asymmetric errors.
+
+```{r, eval = con.aer}
+two <- function(white) {
+  set.seed(2026)
+  o <- bstest(wage ~ education + experience, data = CPS1985, white = white)
+  set.seed(2026)
+  g <- bstest(wage ~ education + experience, data = CPS1985, white = white,
+              type = "generalized")
+  c(orthogonalized = unname(o$statistic), generalized = unname(g$statistic),
+    df = unname(o$parameter))
+}
+rbind("regressors" = two(FALSE), "White" = two(TRUE))
+```
+
+## References
+
+Boos, D. D. (1992). On generalized score tests. *The American Statistician*,
+46, 327-333.

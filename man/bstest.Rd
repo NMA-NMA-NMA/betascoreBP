@@ -9,7 +9,7 @@ bstest(
   varformula = NULL,
   data = parent.frame(),
   beta = 0.15,
-  type = c("orthogonalized", "koenker", "breusch-pagan"),
+  type = c("orthogonalized", "koenker", "breusch-pagan", "generalized"),
   white = FALSE,
   nstart = 100,
   ...
@@ -30,7 +30,8 @@ from both the model fit and the test. Offset terms are not supported.}
 \item{beta}{Scalar tuning parameter, \code{beta >= 0}.}
 
 \item{type}{The test-statistic, one of \code{"orthogonalized"},
-\code{"koenker"} or \code{"breusch-pagan"}. Partial matching is allowed.}
+\code{"koenker"}, \code{"breusch-pagan"} or \code{"generalized"}. Partial
+matching is allowed.}
 
 \item{white}{If \code{TRUE}, the variables driving the heteroscedasticity are
 the ones selected, their squares and their cross-products, which gives
@@ -44,7 +45,9 @@ White's version of the test. Constant and duplicated columns are dropped.}
 An object of class \code{"htest"}, with the usual components
   \code{statistic}, \code{parameter} (the degrees of freedom), \code{p.value},
   \code{method} and \code{data.name}, and in addition \code{statistics}, the
-  three test-statistics, \code{fit}, the restricted fit, and \code{beta}.
+  first three test-statistics, and also the generalized one, \code{G}, when
+  \code{type = "generalized"}, \code{fit}, the restricted fit, and
+  \code{beta}.
 }
 \description{
 Tests the null hypothesis of homoscedasticity in a linear regression model
@@ -54,7 +57,7 @@ density power divergence estimator. The tuning parameter \code{beta} balances
 robustness and efficiency, and \code{beta = 0} gives the classical tests.
 }
 \details{
-Three test-statistics are available.
+Four test-statistics are available.
 
 \describe{
   \item{\code{"breusch-pagan"}}{The Breusch-Pagan \eqn{\beta}-score LM
@@ -67,13 +70,23 @@ Three test-statistics are available.
     moment of the same transformation.}
   \item{\code{"orthogonalized"}}{The orthogonalized Koenker \eqn{\beta}-score
     test-statistic, which corrects the first order effect of the estimation
-    of the regression coefficients. It is the only one of the three whose
-    asymptotic distribution under the null hypothesis is chi-square for a
-    general error distribution, and it is the default.}
+    of the regression coefficients. Its asymptotic
+    distribution under the null hypothesis is chi-square for a general error
+    distribution, and it is the default.}
+  \item{\code{"generalized"}}{The generalized score test-statistic (Boos,
+    1992) of the same estimating equations, which makes that correction in
+    the variance-covariance matrix. Its asymptotic distribution is the same
+    one, also for a general error distribution.}
 }
 
+The orthogonalized and the generalized test-statistics are the same one when
+the variables driving the heteroscedasticity are regressors of the model, as
+in the default. They are different when other variables are included, for
+instance with \code{white = TRUE}, and then neither of them is more powerful
+for every asymmetric distribution of the errors.
+
 If the denominator of the orthogonalization coefficient is too close to
-zero, a warning is issued and the orthogonalized statistic is \code{NA}.
+zero, a warning is issued and the last two test-statistics are \code{NA}.
 The other two statistics remain available.
 
 For \code{beta > 0} the estimating equations may have several solutions, and
@@ -81,7 +94,9 @@ the estimator is the one with the smallest value of the objective function,
 searched for from several starting values. See \code{\link{bsfit}}. When two
 solutions have close values of the objective function the decision can depend
 on which one is taken, so it is advisable to look at the test-statistics as
-functions of \code{beta} with \code{\link{bspath}}.
+functions of \code{beta} with \code{\link{bspath}}. A warning is given when
+the regression has too many coefficients for the number of observations, as
+explained in \code{\link{bsfit}}.
 
 The default value \code{beta = 0.15} has an efficiency of 95 per cent under
 normal errors, and \code{beta = 0.3} is recommended when contamination is
@@ -102,9 +117,13 @@ bstest(y ~ x1 + x2, data = d, beta = 0.3)
 
 # White's version
 bstest(y ~ x1 + x2, data = d, beta = 0.3, white = TRUE)
+bstest(y ~ x1 + x2, data = d, beta = 0.3, white = TRUE, type = "generalized")
 
 }
 \references{
+Boos, D. D. (1992). On generalized score tests. \emph{The American
+Statistician} 46, 327-333.
+
 Breusch, T. S. and Pagan, A. R. (1979). A simple test for heteroscedasticity
 and random coefficient variation. \emph{Econometrica} 47, 1287-1294.
 
