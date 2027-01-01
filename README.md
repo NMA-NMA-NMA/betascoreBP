@@ -38,7 +38,8 @@ remotes::install_github("NMA-NMA-NMA/betascoreBP")
 
 The default value of `beta` is 0.3 in the CRAN release (version 0.1.0) and 0.15
 in the development version. The functions `bsvartest()`, `bsvarscan()` and `bscoeftest()`
-and the data `methylation`, `linewidth`, `cancersurv` and `growth` are in the development version.
+and the data `methylation`, `linewidth`, `cancersurv`, `growth`, `copper`
+and `mariokart` are in the development version.
 
 ## The three test-statistics
 
@@ -209,18 +210,46 @@ tg
 growth$country[tg$weights < 0.5]
 ```
 
+### Equality of the means of several groups
+
 When the second formula is omitted the model under the null hypothesis only
-has the intercept. With a factor as explanatory variable it is the hypothesis
-of equality of the means of several groups, and the p-value can be obtained
-from permutations, which gives a test whose size does not exceed the
+has the intercept. With a factor as explanatory variable, which enters the
+model through its dummy variables, it is the hypothesis of equality of the
+means of several groups with the same variance, and `beta = 0` is equivalent
+to the $F$ test of the one-way analysis of variance. The p-value can be
+obtained from permutations, which gives a test whose size does not exceed the
 significance level for any sample size and any distribution of the errors.
+
+The data `copper` are the measurements of the same concentration of copper in
+seven laboratories (Gibbons and Bhaumik, 2001), with five replicates in each
+of them. Two of the 35 measurements are outliers, and because of them the
+classical test does not reject the equality of the means at the level 0.05.
+The variances can be compared first with `bsvartest()`, which finds no
+difference. With groups of this size the permutation p-value is preferable.
 
 ```r
 set.seed(1)
-d <- data.frame(g = gl(3, 15), y = rnorm(45) + rep(c(0, 1, 2), each = 15))
-d$y[1] <- d$y[1] + 15                         # an outlier in the first group
-bscoeftest(y ~ g, data = d, beta = 0)$p.value
-bscoeftest(y ~ g, data = d, permutations = 999)$p.value
+bsvartest(measurement ~ lab, data = copper)$p.values
+bscoeftest(measurement ~ lab, data = copper, beta = 0)$p.value
+tc <- bscoeftest(measurement ~ lab, data = copper, permutations = 999)
+tc$p.value
+copper[order(tc$weights)[1:2], ]
+```
+
+The data `mariokart` are the prices of 143 auctions of a video game, new or
+used. In two auctions of used games, with prices of 326.51 and 118.50 dollars,
+other items were included. Again the variances are similar, the classical test
+does not reject the equality of the means, and with the default `beta` it is
+rejected.
+
+```r
+set.seed(1)
+bsvartest(price ~ condition, data = mariokart)$p.values
+bscoeftest(price ~ condition, data = mariokart, beta = 0)$p.value
+tm <- bscoeftest(price ~ condition, data = mariokart)
+tm$p.value
+mariokart$title[tm$weights < 0.05]
+bscoeftest(price ~ condition, data = mariokart, permutations = 999)$p.value
 ```
 
 These tests are described in

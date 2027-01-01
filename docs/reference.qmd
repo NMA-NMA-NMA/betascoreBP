@@ -16,7 +16,7 @@ These are the help pages of the version `r packageVersion("betascoreBP")` of the
 ```{r}
 #| echo: false
 #| results: asis
-topics <- c("bstest", "bspath", "bsfit", "whiteterms", "bsare", "bsvartest", "bsvarscan", "bscoeftest", "methylation", "linewidth", "cancersurv", "growth")
+topics <- c("bstest", "bspath", "bsfit", "whiteterms", "bsare", "bsvartest", "bsvarscan", "bscoeftest", "methylation", "linewidth", "cancersurv", "growth", "copper", "mariokart")
 db <- tools::Rd_db("betascoreBP")
 for (topic in topics) {
   html <- capture.output(tools::Rd2HTML(db[[paste0(topic, ".Rd")]], no_links = TRUE))

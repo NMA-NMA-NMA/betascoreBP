@@ -169,3 +169,78 @@
 #' tt
 #' growth$country[tt$weights < 0.5]
 "growth"
+
+#' Prices of a video game in auctions
+#'
+#' Total prices of 143 auctions of the video game Mario Kart for the Nintendo
+#' Wii, in eBay in October 2009, and condition of the game, new or used.
+#'
+#' Two used games have outlying prices, 326.51 and 118.50 dollars, and their
+#' titles show that other items were included in the auction. With the two
+#' auctions the classical \eqn{F} test does not reject the equality of the
+#' mean prices of the new and used games, and without them it does.
+#'
+#' @format A data frame with 143 rows and 3 variables.
+#' \describe{
+#'   \item{\code{price}}{Total price, in US dollars: the one of the auction
+#'     plus the shipping.}
+#'   \item{\code{condition}}{Condition of the game, \code{new} or \code{used}.}
+#'   \item{\code{title}}{Title of the auction. One of them is missing.}
+#' }
+#'
+#' @source Data \code{mariokart} of the package \pkg{openintro} (Diez, Barr and
+#'   Cetinkaya-Rundel), from which three variables have been taken.
+#'
+#' @examples
+#' boxplot(price ~ condition, data = mariokart, ylab = "Price")
+#' without <- subset(mariokart, price < 100)
+#' # equality of the variances
+#' set.seed(1)
+#' bsvartest(price ~ condition, data = mariokart)$p.values
+#' bsvartest(price ~ condition, data = without)$p.values
+#' # equality of the means: classical test, with and without the two auctions
+#' bscoeftest(price ~ condition, data = mariokart, beta = 0)$p.value
+#' bscoeftest(price ~ condition, data = without, beta = 0)$p.value
+#' # beta = 0.22
+#' bscoeftest(price ~ condition, data = mariokart)$p.value
+#' bscoeftest(price ~ condition, data = without)$p.value
+"mariokart"
+
+#' Measurements of copper in seven laboratories
+#'
+#' Measurements of the same concentration of copper in water, 50 micrograms per
+#' litre, with five replicates in each of seven laboratories.
+#'
+#' The data are part of a blind study with samples prepared by an independent
+#' source. Two of the 35 measurements are outliers, 38 in the laboratory 1 and
+#' 65 in the laboratory 6. With them the classical \eqn{F} test does not reject
+#' the equality of the means of the laboratories at the 5\% level, and without
+#' them it does.
+#'
+#' @format A data frame with 35 rows and 3 variables.
+#' \describe{
+#'   \item{\code{lab}}{Laboratory, a factor with levels 1 to 7.}
+#'   \item{\code{replicate}}{Number of the replicate, from 1 to 5.}
+#'   \item{\code{measurement}}{Measured concentration, in micrograms per litre.}
+#' }
+#'
+#' @source Gibbons, R. D. and Bhaumik, D. K. (2001). Weighted random-effects
+#'   regression models with application to interlaboratory calibration.
+#'   \emph{Technometrics}, 43, 192-198, Table 2.
+#'
+#' @examples
+#' stripchart(measurement ~ lab, data = copper, vertical = TRUE, pch = 1,
+#'            xlab = "Laboratory", ylab = "Copper")
+#' # equality of the variances
+#' set.seed(1)
+#' bsvartest(measurement ~ lab, data = copper)$p.values
+#' # equality of the means: classical test, with and without the two outliers
+#' without <- subset(copper, !(measurement %in% c(38, 65)))
+#' bscoeftest(measurement ~ lab, data = copper, beta = 0)$p.value
+#' bscoeftest(measurement ~ lab, data = without, beta = 0)$p.value
+#' # beta = 0.22
+#' tc <- bscoeftest(measurement ~ lab, data = copper)
+#' tc$p.value
+#' bscoeftest(measurement ~ lab, data = without)$p.value
+#' copper[order(tc$weights)[1:2], ]
+"copper"

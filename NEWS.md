@@ -1,3 +1,17 @@
+# betascoreBP 0.3.2
+
+* New data `copper`, the measurements of the same concentration of copper in
+  seven laboratories, and `mariokart`, the prices of 143 auctions of a video
+  game, new or used. In both of them two outliers hide the differences of the
+  means from the classical F test.
+* Examples of the equality of the means of several groups, the one-way
+  analysis of variance, with `bscoeftest()` in the help pages and in the
+  vignette.
+* New example of `bstest()` in the vignette of examples, with synthetic data of
+  the package mlbench in which a few impossible values hide the
+  heteroscedasticity.
+* The values returned by the functions do not change.
+
 # betascoreBP 0.3.1
 
 * `bstest()` has a fourth test-statistic, `type = "generalized"`, the

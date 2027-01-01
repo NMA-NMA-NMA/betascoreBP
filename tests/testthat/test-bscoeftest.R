@@ -101,3 +101,30 @@ test_that("an lm object and missing values are accepted", {
   expect_equal(a$statistics, b$statistics)
   expect_equal(length(b$weights), 29)
 })
+
+test_that("the equality of means with beta = 0 is the one-way analysis of variance", {
+  s <- bscoeftest(weight ~ feed, data = chickwts, beta = 0)$statistic[[1]]
+  n <- nrow(chickwts); k <- nlevels(chickwts$feed)
+  f <- summary(aov(weight ~ feed, data = chickwts))[[1]][1, "F value"]
+  expect_equal((s / (k - 1)) / ((n - s) / (n - k)), f)
+})
+
+test_that("two auctions change the classical test for the means of mariokart and not the robust one", {
+  without <- subset(mariokart, price < 100)
+  expect_equal(nrow(mariokart) - nrow(without), 2)
+  p <- function(d, beta) bscoeftest(price ~ condition, data = d, beta = beta, nstart = 10)$p.value
+  expect_gt(p(mariokart, 0), 0.05)
+  expect_lt(p(without, 0), 1e-6)
+  expect_lt(p(mariokart, 0.22), 1e-6)
+  expect_lt(p(without, 0.22), 1e-6)
+})
+
+test_that("two measurements change the classical test for the laboratories of copper", {
+  expect_equal(sd(copper$measurement), 4.875, tolerance = 1e-3)   # Table 3 of the paper
+  without <- subset(copper, !(measurement %in% c(38, 65)))
+  p <- function(d, beta) bscoeftest(measurement ~ lab, data = d, beta = beta, nstart = 10)$p.value
+  expect_gt(p(copper, 0), 0.05)
+  expect_lt(p(without, 0), 0.001)
+  expect_lt(p(copper, 0.22), 0.01)
+  expect_lt(p(without, 0.22), 0.01)
+})

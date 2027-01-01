@@ -51,8 +51,10 @@ bs_null_fit <- function(X1, y, beta, beta.scale, nstart, tol = 1e-10, maxit = 50
 #' hypothesis only has the intercept, and the hypothesis is the one of the
 #' goodness-of-fit of the whole model. With dummy variables as explanatory
 #' variables it is the hypothesis of equality of the means of several groups,
-#' and the one of no effect of a factor when other terms are kept in
-#' \code{null}.
+#' as in the one-way analysis of variance, and the one of no effect of a
+#' factor when other terms are kept in \code{null}. The errors of all the
+#' groups have the same distribution, and in particular the same variance,
+#' which can be tested with \code{\link{bsvartest}}.
 #'
 #' Only the model under the null hypothesis is fitted. Let \eqn{\psi} be the
 #' vector of the values \eqn{e_i\exp\{-\beta e_i^2/2\}}{e_i exp(-beta e_i^2 / 2)}
@@ -159,12 +161,16 @@ bs_null_fit <- function(X1, y, beta, beta.scale, nstart, tol = 1e-10, maxit = 50
 #' set.seed(1)
 #' bscoeftest(Ozone ~ Solar.R + Wind + Temp, data = air, permutations = 999)
 #'
-#' # equality of the means of three groups with an outlier
+#' # equality of the means of seven laboratories, with two outliers
+#' bscoeftest(measurement ~ lab, data = copper, beta = 0)$p.value
 #' set.seed(1)
-#' d <- data.frame(g = gl(3, 15), y = rnorm(45) + rep(c(0, 1, 2), each = 15))
-#' d$y[1] <- d$y[1] + 15
-#' bscoeftest(y ~ g, data = d, beta = 0)$p.value
-#' bscoeftest(y ~ g, data = d)$p.value
+#' bscoeftest(measurement ~ lab, data = copper, permutations = 999)
+#'
+#' # equality of the means of two groups, with two outliers
+#' bscoeftest(price ~ condition, data = mariokart, beta = 0)$p.value
+#' tm <- bscoeftest(price ~ condition, data = mariokart)
+#' tm
+#' mariokart$title[tm$weights < 0.05]     # the auctions with other items
 #'
 #' @seealso \code{\link{bsfit}} for the estimator, \code{\link{bstest}} for
 #'   the tests of heteroscedasticity.
